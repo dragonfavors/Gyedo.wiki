@@ -24,7 +24,7 @@ ViewModel에 맞는 WPF View를 찾아 연결하고, 화면 전환과 종료를 
 | [화면 전환과 탭](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/Conductors) | 단일 화면, 탭, 여러 화면, 뒤로 가기 |
 | [View 연결](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/ViewManager) | 이름 규칙, 자식 화면 표시, View 재사용 |
 | [창과 대화상자](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/Windows-and-Dialogs) | 창 표시, 결과 반환, 메시지 박스 |
-| [메시징](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/Messaging) | 세 수신 기간, 발신 예제, 기존 EventAggregator |
+| [메시징](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/Messaging) | 세 수신 기간, 발신 예제, 비동기 응답 |
 | [입력 검증](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/Validation) | IModelValidator, 오류 표시, 저장 전 검증 |
 | [스레드와 컬렉션](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/Threading-and-Collections) | UI 전달, 속성 알림, BindableCollection |
 | [기타 도구](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/Utilities) | 속성 구독, 컨버터, 디자인 모드, 로깅 |
@@ -38,6 +38,6 @@ ViewModel에 맞는 WPF View를 찾아 연결하고, 화면 전환과 종료를 
 | `Stylet.Core` | `net10.0` | 화면 모델·탐색·검증·메시징·컬렉션 |
 | `Stylet` | `net10.0-windows` | WPF View·창 관리·호스트 연결. 코어도 함께 참조 |
 
-공통 네임스페이스는 `Stylet`입니다. 현재 UI 어댑터는 WPF이며, Avalonia와 창·탭별 DI Scope 자동 관리는 제공하지 않습니다. 검증은 `IModelValidator`를 사용하고 기존 `IEventAggregator`도 남아 있습니다.
+공통 네임스페이스는 `Stylet`입니다. 현재 UI 어댑터는 WPF이며, Avalonia와 창·탭별 DI Scope 자동 관리는 제공하지 않습니다. 검증은 `IModelValidator`, 메시징은 Toolkit의 `IMessenger`를 사용합니다.
 
 **NuGet.org의 원본 Stylet 패키지에는 이 포크의 새 API가 없습니다.** 이 저장소의 프로젝트를 참조하거나 직접 빌드한 패키지를 사용하세요.

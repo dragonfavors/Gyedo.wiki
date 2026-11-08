@@ -51,7 +51,7 @@ dotnet build Samples/Stylet.Samples.sln
 | [ModelValidation](https://github.com/dragonfavors/Stylet.MvvmToolkit/tree/development/Samples/Stylet.Samples.ModelValidation) | FluentValidation·버튼 조건 |
 | [OverridingViewManager](https://github.com/dragonfavors/Stylet.MvvmToolkit/tree/development/Samples/Stylet.Samples.OverridingViewManager) | View 탐색 규칙 |
 | [DesignMode](https://github.com/dragonfavors/Stylet.MvvmToolkit/tree/development/Samples/Stylet.Samples.DesignMode) | 디자인 모드 |
-| [RedditBrowser](https://github.com/dragonfavors/Stylet.MvvmToolkit/tree/development/Samples/Stylet.Samples.RedditBrowser) | 복합 탐색·기존 EventAggregator |
+| [RedditBrowser](https://github.com/dragonfavors/Stylet.MvvmToolkit/tree/development/Samples/Stylet.Samples.RedditBrowser) | 복합 탐색·AlwaysMessenger·비동기 요청 응답 |
 
 RedditBrowser에는 오래된 Newtonsoft.Json 간접 의존성의 NuGet 경고가 남아 있습니다. 실제 외부 API 연결은 별도 확인이 필요하며, 단위 테스트는 해당 네트워크 호출 없이 검증합니다.
 

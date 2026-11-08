@@ -56,16 +56,21 @@ public class EditorViewModel : Screen, IRecipient<SettingsChanged>
 
 Toolkit은 메시지의 기반 타입 구독자에게 파생 메시지를 자동 전달하지 않습니다. 토큰 채널도 지원하지만 자동 등록은 기본 채널입니다. 특정 채널은 명시적으로 등록·해제해야 합니다.
 
-## 기존 EventAggregator
+## 비동기 응답 기다리기
 
-`IEventAggregator`는 별도의 기존 API이며 호스트에 Singleton으로 등록됩니다. Toolkit 메신저와 메시지를 공유하지 않습니다.
+일반 Receive를 async void로 바꾸면 발신자가 완료를 기다릴 수 없습니다. 단일 응답에는 `AsyncRequestMessage<T>`, 여러 수신자의 응답에는 `AsyncCollectionRequestMessage<T>`를 사용합니다.
 
-| 기능 | 기존 API |
-|---|---|
-| 수신 | `IHandle<T>.Handle(T message)` |
-| 구독·해제 | `Subscribe(receiver)` / `Unsubscribe(receiver)` |
-| 발신 | `Publish(message)` |
-| UI 발신 | `PublishOnUIThread(message)` |
-| 채널 | 구독·발신에 같은 문자열 채널 지정 |
+RedditBrowser는 화면을 여는 요청에 탐색 Task로 응답합니다. 발신 명령은 다음처럼 모든 결과를 기다립니다.
 
-기존 API는 기반 타입·인터페이스 수신도 지원하며, 구독 기간은 앱에서 직접 관리합니다. Toolkit으로 옮길 때는 수신 기간, 타입 전달, UI 전달을 함께 맞춥니다.
+```csharp
+var request = new OpenSubredditRequest(this.Subreddit, this.SelectedSortMode);
+var results = await this.AlwaysMessenger.Send(request).GetResponsesAsync();
+```
+
+`OpenSubredditRequest`는 샘플의 `AsyncCollectionRequestMessage<bool>` 파생 타입입니다. Shell은 Receive에서 `request.Reply(this.OpenSubredditAsync(request))`로 응답하며, 탐색 실패·취소는 false로 반환합니다. 생성자 구독과 같은 수신 기간을 유지하려고 AlwaysMessenger를 사용합니다. [발신](https://github.com/dragonfavors/Stylet.MvvmToolkit/blob/development/Samples/Stylet.Samples.RedditBrowser/Pages/TaskbarViewModel.cs) · [수신](https://github.com/dragonfavors/Stylet.MvvmToolkit/blob/development/Samples/Stylet.Samples.RedditBrowser/Pages/ShellViewModel.cs)
+
+## DI와 이전 코드
+
+호스트는 `IMessenger`를 Singleton으로 등록하며 기본값은 `WeakReferenceMessenger.Default`입니다. 앱이 먼저 등록한 구현은 유지합니다. 사용자 지정 활성 메신저는 VM에 주입해 `base(validator, messenger)`로 전달합니다. LongMessenger·AlwaysMessenger에는 영향을 주지 않습니다.
+
+기존 EventAggregator API는 제거했습니다. [이전표](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/Migration#eventaggregator에서-이전)에서 수신 기간·메시지 타입·채널·UI 전달 차이를 확인하세요.

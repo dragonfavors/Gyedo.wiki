@@ -39,7 +39,23 @@
 | CanSave 이름 규칙 | RelayCommand의 CanExecute와 상태 갱신 연결 |
 | 샘플 DelegateCommand / Fody | RelayCommand / ObservableProperty |
 
-`BindableCollection.Refresh()`는 유지합니다. Screen은 ObservableRecipient 기반이며 세 수신 기간의 [Toolkit 메신저](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/Messaging)를 제공합니다. 기존 IEventAggregator도 남아 있지만 서로 메시지를 공유하지 않습니다.
+`BindableCollection.Refresh()`는 유지합니다. Screen은 ObservableRecipient 기반이며 세 수신 기간의 [Toolkit 메신저](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/Messaging)를 제공합니다.
+
+## EventAggregator에서 이전
+
+`IEventAggregator`, `EventAggregator`, `IHandle`·`IHandle<T>`와 발행 확장은 제거했습니다.
+
+| 이전 | 현재 |
+|---|---|
+| IHandle<T>.Handle | IRecipient<T>.Receive |
+| Publish | IMessenger.Send |
+| 생성자에서 Subscribe | Screen의 AlwaysMessenger 자동 등록 |
+| 최초 활성화~닫기 구독 | LongMessenger 자동 등록 |
+| 활성화~비활성화 구독 | Messenger 자동 등록 |
+| PublishOnUIThread | Execute.OnUIThread 안에서 Send |
+| 문자열 채널 | 토큰을 지정한 Register / Send / Unregister |
+
+일반 객체는 IMessenger로 직접 등록·해제합니다. Toolkit은 파생 메시지를 기반 타입 구독자에게 자동 전달하지 않으며, 여러 토큰으로 발행할 때 중복 수신 정책도 앱이 정합니다. 비동기 완료 대기가 필요하면 요청 메시지에 Task로 응답하고 발신자가 기다립니다.
 
 검증은 여전히 `IModelValidator`입니다. Screen에 ObservableValidator 전용 `[NotifyDataErrorInfo]`를 붙이지 않습니다.
 

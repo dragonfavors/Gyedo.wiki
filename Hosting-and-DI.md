@@ -34,12 +34,12 @@ public class Bootstrapper : Stylet.Bootstrapper<ShellViewModel>
 |---|---|
 | Bootstrapper의 루트 VM | Singleton |
 | ViewManager / IViewManager / IWindowManager | Singleton |
-| IEventAggregator | Singleton |
+| IMessenger | Singleton. 기본값은 WeakReferenceMessenger.Default |
 | IMessageBoxViewModel | Transient |
 
 필요한 서비스는 생성자로 받습니다. 미등록 View는 ActivatorUtilities로 만들 수 있지만 그 생성자 의존성까지 자동 등록하지는 않습니다. 창·탭별 Scope도 자동 생성하지 않습니다.
 
-`IMessenger`는 기본 DI 등록 대상이 아닙니다. Screen은 자체 기본 메신저를 사용하며, 다른 활성 메신저가 필요하면 직접 상속한 VM에서 `base(validator, messenger)`로 전달합니다. [메시징](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/Messaging)
+기본 `IMessenger` 등록은 Screen의 기본 활성 메신저와 같은 인스턴스입니다. 앱이 등록한 구현이 있으면 유지합니다. 사용자 지정 전달자를 쓰는 Screen 직접 상속 VM은 주입받은 값을 `base(validator, messenger)`로 넘겨야 하며, DI 등록만으로 기존 VM의 메신저가 바뀌지는 않습니다. LongMessenger·AlwaysMessenger는 별도의 공유 인스턴스를 유지합니다. [메시징](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/Messaging)
 
 ## 시작과 종료
 
