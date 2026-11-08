@@ -2,6 +2,8 @@
 
 [문서 목차](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki)
 
+Screen은 ObservableRecipient 기반이므로 Toolkit의 IMessenger와 IRecipient<T>도 사용할 수 있습니다. IRecipient 구현은 활성화 때 자동 등록되고 비활성화 때 해제됩니다. 아래 IEventAggregator는 별도의 기존 메시징 API이며 두 전달자는 메시지를 공유하지 않습니다.
+
 `IEventAggregator`로 서로 직접 참조하지 않는 VM 사이에 메시지를 전달할 수 있습니다. 기본 호스트가 Singleton으로 등록합니다.
 
 ## 구독과 수신
@@ -9,6 +11,8 @@
 ```csharp
 using CommunityToolkit.Mvvm.ComponentModel;
 using Stylet;
+using System.Threading;
+using System.Threading.Tasks;
 
 public sealed record InventoryChanged(int Count);
 
@@ -21,23 +25,23 @@ public partial class InventoryViewModel : Screen, IHandle<InventoryChanged>
 
     public InventoryViewModel(IEventAggregator events) => this.events = events;
 
-    protected override void OnActivate()
+    protected override async Task OnActivatedAsync(CancellationToken cancellationToken)
     {
-        base.OnActivate();
+        await base.OnActivatedAsync(cancellationToken);
         this.events.Subscribe(this);
     }
 
-    protected override void OnDeactivate()
+    protected override async Task OnDeactivatedAsync()
     {
         this.events.Unsubscribe(this);
-        base.OnDeactivate();
+        await base.OnDeactivatedAsync();
     }
 
     public void Handle(InventoryChanged message) => this.Count = message.Count;
 }
 ```
 
-이 예제는 활성 화면만 메시지를 받습니다. 비활성 탭에서도 받아야 한다면 구독을 유지하고 `OnClose` 등 실제 소유권 종료 시점에 해제합니다.
+이 예제는 활성 화면만 메시지를 받습니다. 비활성 탭에서도 받아야 한다면 구독을 유지하고 `OnClosedAsync` 등 실제 소유권 종료 시점에 해제합니다.
 
 ## 발행
 

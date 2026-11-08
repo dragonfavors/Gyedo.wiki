@@ -1,95 +1,75 @@
-# 화면 전환과 탭
+# 비동기 화면 전환과 탭
 
 [문서 목차](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki)
 
-Conductor는 자식 VM의 부모가 되어 활성화·비활성화·종료를 관리합니다. Conductor 자신도 Screen이므로 창의 루트 VM이나 다른 Conductor의 자식으로 사용할 수 있습니다.
+Conductor는 자식의 활성화·비활성화·종료·폐기를 기다립니다. `ActiveItem`과 컬렉션 `Items`는 읽기 전용이며 변경은 비동기 메서드로 요청합니다.
 
-## 종류 선택
+| 종류 | 화면 전환 동작 |
+|---|---|
+| `Conductor<T>` | 이전 화면의 종료 허용 여부 확인 → 종료·폐기 → 새 화면 활성화 |
+| `Collection.OneActive` | 이전 화면을 비활성화해 보관 → 새 화면 활성화 |
+| `Collection.AllActive` | 등록한 자식을 함께 활성화 |
+| `StackNavigation` | 이전 화면을 이력에 보관하고 `GoBackAsync()`로 복귀 |
 
-| 타입 | 용도 | 다른 화면을 활성화할 때 |
-|---|---|---|
-| `Conductor<T>` | 한 화면을 교체 | 이전 화면을 종료 |
-| `Conductor<T>.Collection.OneActive` | 탭·목록 | 이전 화면은 비활성화하고 보관 |
-| `Conductor<T>.Collection.AllActive` | 여러 패널 | 여러 자식을 함께 활성화 |
-| `Conductor<T>.StackNavigation` | 앞으로 이동·뒤로 가기 | 이전 화면을 이력에 보관 |
+부모가 아직 비활성 상태이면 자식 등록·선택만 준비합니다. 부모 활성화가 자식 활성화 완료를 기다립니다. 부모를 닫으면 소유한 자식의 종료·폐기 완료도 기다립니다.
 
-`T`는 보통 `Screen` 또는 `IScreen`을 사용합니다. 일반 참조 타입도 담을 수 있지만 화면 인터페이스를 구현하지 않으면 수명주기 콜백은 적용되지 않습니다.
-
-## 한 화면 교체
-
-다음은 `HomeViewModel`, `SettingsViewModel`이 Screen을 상속하고 대응하는 UserControl View가 있을 때의 예입니다.
+## 단일 화면
 
 ```csharp
 using CommunityToolkit.Mvvm.Input;
 using Stylet;
+using System.Threading;
+using System.Threading.Tasks;
+
+public class HomeViewModel : Screen { }
+public class SettingsViewModel : Screen { }
 
 public partial class ShellViewModel : Conductor<IScreen>
 {
-    public ShellViewModel() => this.ActivateItem(new HomeViewModel());
+    protected override Task OnInitialActivatedAsync(CancellationToken token) =>
+        this.ActivateItemAsync(new HomeViewModel());
 
     [RelayCommand]
-    private void OpenSettings() => this.ActivateItem(new SettingsViewModel());
-}
-```
-
-루트 View의 콘텐츠 영역:
-
-```xml
-<ContentControl s:View.Model="{Binding ActiveItem}" />
-```
-
-상위 XAML에 `xmlns:s="https://github.com/canton7/Stylet"`를 선언합니다. 이전 화면이 종료를 거절하면 교체되지 않습니다.
-
-## 탭
-
-```csharp
-using Stylet;
-
-public class ShellViewModel : Conductor<IScreen>.Collection.OneActive
-{
-    public ShellViewModel(HomeViewModel home, SettingsViewModel settings)
+    private async Task OpenSettingsAsync()
     {
-        this.Items.Add(home);
-        this.Items.Add(settings);
-        this.ActivateItem(home);
+        bool changed = await this.ActivateItemAsync(new SettingsViewModel());
+        // changed == false이면 이전 화면이 종료를 거절했습니다.
     }
 }
 ```
 
-생성자에 주입하는 자식 VM도 DI에 등록합니다. 위 예제의 자식이 DI 소유의 IDisposable이라면 `DisposeChildren = false`와 [Scope 정리 정책](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/Hosting-and-DI)이 필요합니다.
+`ActivateItemAsync`가 성공한 뒤 `ActiveItem`을 갱신합니다. 교체 전에 이전 화면을 닫는 종류에서는 새 화면의 로딩이 실패해도 이미 종료한 화면을 되살리지는 않습니다. 보관하는 종류는 가능한 경우 이전 화면을 다시 활성화합니다. 실패한 새 자식도 소유 목록에 남아 재시도하거나 명시적으로 닫을 수 있습니다.
+
+## 탭
+
+```csharp
+public class TabsViewModel : Conductor<IScreen>.Collection.OneActive
+{
+    protected override async Task OnInitialActivatedAsync(CancellationToken token)
+    {
+        var home = new HomeViewModel();
+        await this.AddItemAsync(home);
+        await this.AddItemAsync(new SettingsViewModel());
+        await this.ActivateItemAsync(home);
+    }
+}
+```
 
 ```xml
 <TabControl Style="{StaticResource StyletConductorTabControl}" />
 ```
 
-기본 스타일은 `Items`, `ActiveItem`, 자식의 `DisplayName`에 연결합니다. `ApplicationLoader` 또는 `StartStyletAsync`가 스타일을 제공합니다.
+기본 스타일은 `Items`를 표시하고 `ActiveItem`을 단방향 바인딩합니다. `ConductorSelection`이 선택 변경을 `ActivateItemAsync`로 전달하고 대기 중 선택 UI를 비활성화합니다. 실패하면 이전 선택을 복구합니다. 직접 스타일을 만들 때도 이 연결을 사용하거나 앱의 비동기 선택 명령으로 처리하세요.
 
-`ActivateItem(tab)`은 Items에 없는 자식도 추가합니다. 탭을 닫을 때는 `CloseItem(tab)` 또는 자식의 `RequestClose()`를 사용합니다.
+## 추가·닫기·이력 정리
 
-## 모든 패널 활성화
+- OneActive는 `await AddItemAsync(item)`으로 선택 없이 추가할 수 있습니다. `ActivateItemAsync(item)`은 없는 자식도 추가합니다.
+- AllActive는 `ActivateItemAsync(item)`으로 등록하고 부모가 활성 상태이면 즉시 활성화까지 기다립니다.
+- `CloseItemAsync(item)` 또는 자식의 `RequestCloseAsync()`는 종료 조건을 확인합니다. 허용되면 진행 중인 활성화를 취소하고 종료·폐기를 기다립니다.
+- OneActive·AllActive의 `ClearAsync()`는 전체 종료 허용 여부를 확인한 뒤 모두 닫습니다.
+- StackNavigation의 `GoBackAsync()`는 현재 화면을 닫고 이전 화면을 활성화합니다. `ClearAsync()`는 현재 화면을 남기고 이전 이력을 종료 조건 확인 후 정리합니다.
+- `DisposeChildren`은 기본 true입니다. DI가 소유한 객체를 별도로 폐기하면 안 되는 구성에서는 소유권에 맞춰 false를 사용합니다.
 
-`Conductor<IScreen>.Collection.AllActive`에 패널 VM들을 추가합니다. 부모가 활성화되면 모든 자식이 활성화됩니다.
+한 자식은 한 부모가 소유합니다. 다른 부모가 연결된 화면으로 전환하면 예외가 발생합니다. 같은 Conductor 안의 탐색은 순서대로 처리하며, 자식 활성화 훅 안에서 부모 탐색을 기다리는 재진입은 허용하지 않습니다.
 
-```xml
-<ItemsControl Style="{StaticResource StyletConductorItemsControl}" />
-```
-
-배치와 스크롤 등 실제 UI 모양은 앱에서 구성합니다.
-
-## 스택 탐색
-
-`Conductor<IScreen>.StackNavigation`은 `ActivateItem(next)`으로 이동하고 `GoBack()`으로 현재 화면을 닫은 뒤 이전 화면으로 돌아갑니다.
-
-- `ActivateItem`: 이전 화면을 닫지 않고 이력에 보관
-- `GoBack`: 현재 화면의 종료 확인 후 이전 화면으로 복귀
-- `Clear`: 현재 화면은 두고 이력의 화면들을 종료·정리
-
-## 종료 확인과 비동기 처리
-
-`Items.Remove`, `Items.Clear`, 스택의 `Clear`는 종료 확인을 위한 API가 아닙니다. 종료 거절이 필요한 흐름에서는 `CloseItem` 또는 `RequestClose`를 사용하세요.
-
-현재 `ActivateItem`/`CloseItem`/`GoBack`은 호출자가 await할 수 있는 API가 아닙니다. 내부에서 `CanCloseAsync`를 기다릴 수 있으므로 호출 직후 상태가 이미 바뀌었다고 가정하지 않습니다. 필요한 처리는 상태 알림이나 별도의 앱 탐색 서비스에서 조율합니다.
-
-부모가 비활성 상태이면 자식을 선택해도 곧바로 활성화하지 않습니다. 부모가 활성화될 때 자식도 활성화됩니다. 부모의 훅을 재정의하면 base 호출을 유지하세요.
-
-[탭 샘플](https://github.com/dragonfavors/Stylet.MvvmToolkit/blob/development/Samples/Stylet.Samples.TabNavigation/ShellViewModel.cs) · [탐색 서비스 샘플](https://github.com/dragonfavors/Stylet.MvvmToolkit/blob/development/Samples/Stylet.Samples.NavigationController/NavigationController.cs)
+[화면 생명주기](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/Screens) · [호스트와 DI](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/Hosting-and-DI)

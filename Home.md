@@ -42,7 +42,7 @@ WPF를 사용하면 `Stylet`을 참조합니다. 공통 모델만 필요하면 `
 - WPF 지원. Avalonia 어댑터는 아직 없습니다.
 - 기본 DI는 Microsoft DI입니다. 자체 컨테이너와 다른 컨테이너 예제는 제거했습니다.
 - 창·탭별 DI Scope 자동 관리는 없습니다.
-- 대화상자 API는 현재 WPF의 동기 `ShowDialog`입니다.
+- 대화상자 API는 WPF의 `ShowDialogAsync`이며 호출자가 종료까지 await합니다.
 - 검증은 Stylet의 `IModelValidator`, 메시징은 `IEventAggregator`를 사용합니다. Toolkit의 검증·메신저로 자동 교체되지 않습니다.
 
 `Stylet`이라는 패키지 이름과 XAML 주소는 원본과 같습니다. NuGet.org의 원본 패키지를 설치하면 이 포크의 새 API가 생기는 것은 아닙니다. [빠른 시작](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/Quick-Start)의 소스 참조 또는 직접 빌드한 패키지를 사용하세요.

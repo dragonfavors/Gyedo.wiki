@@ -68,7 +68,7 @@ Conductor의 `DisposeChildren` 기본값은 `true`입니다. DI가 소유한 VM�
 ```csharp
 await using var scope = services.CreateAsyncScope();
 var editor = scope.ServiceProvider.GetRequiredService<EditorViewModel>();
-bool? accepted = windows.ShowDialog(editor);
+bool? accepted = await windows.ShowDialogAsync(editor);
 // 대화상자가 닫힌 후 scope가 VM과 종속 서비스를 정리합니다.
 ```
 

@@ -12,9 +12,11 @@
 | 같은 화면을 두 곳에 넣을 때 부모 오류 | 동일 Screen 인스턴스의 View를 동시에 두 위치에 붙이지 않았는지 |
 | 생성 속성·명령을 찾을 수 없음 | Toolkit 직접 참조, partial 선언, 이름 규칙, 생성기 진단 메시지 |
 | 버튼 활성화 상태가 갱신되지 않음 | NotifyCanExecuteChangedFor 또는 명령의 NotifyCanExecuteChanged 호출 |
+| 비동기 화면 로딩이 실패함 | await한 ActivateAsync/ActivateItemAsync의 예외·취소 확인 |
+| 다시 활성화해도 로딩이 시작되지 않음 | 이전 훅이 취소를 무시한 채 끝나지 않았는지, 훅 안에서 자기 상태 전환을 다시 기다리지 않는지 |
 | 서비스를 생성할 수 없음 | 생성자 의존성을 모두 등록했는지. 자동 등록에 의존하지 않는지 |
 | Singleton에서 Scoped 서비스 오류 | 수명을 맞추거나 명시적인 Scope/팩터리를 사용했는지 |
-| RequestClose에서 부모 오류 | Conductor 또는 WindowManager로 연결된 화면인지 |
+| RequestCloseAsync에서 부모 오류 | Conductor 또는 WindowManager로 연결된 화면인지 |
 | 닫기가 거절됨 | CanCloseAsync와 자식 화면의 종료 조건 |
 | 커스텀 Main이 중복되었다는 오류 | StartupObject, App.xaml의 ApplicationDefinition 제거와 Page 등록 |
 | 앱 종료 후 정리가 끝나지 않음 | Application.Shutdown 직접 호출 또는 OnExit의 async void 정리에 의존하는지 |
@@ -56,7 +58,7 @@ Fody 의존성과 설정 파일은 제거했습니다. RedditBrowser의 오래�
 
 ## 범위와 제한
 
-- 수명주기 훅은 동기 메서드이며 비동기 작업 완료를 자동으로 기다리지 않습니다.
+- 수명주기 API와 훅은 비동기로 통일했습니다. 상태 전환·종료·탐색 호출은 await하고, 임의의 백그라운드 작업은 앱이 별도로 정리합니다.
 - 현재 창·대화상자 구현은 WPF용입니다.
 - 비활성화는 객체 폐기가 아닙니다. DI Scope, 구독, 작업 취소는 소유권에 맞춰 관리합니다.
 - 직접 UI 스레드를 여러 개 만들거나 두 UI 호스트를 한 프로세스에 섞는 구성은 별도 설계가 필요합니다. Execute는 현재 전역 Dispatcher를 사용합니다.

@@ -61,8 +61,8 @@ public partial class App : Application
                 return;
 
             // 폰트·테마 등 화면 표시 전의 UI 초기화
-            this.Host.Services.GetRequiredService<IWindowManager>()
-                .ShowWindow(this.Host.Services.GetRequiredService<MainVM>());
+            await this.Host.Services.GetRequiredService<IWindowManager>()
+                .ShowWindowAsync(this.Host.Services.GetRequiredService<MainVM>());
         }
         catch (Exception exception)
         {

@@ -40,12 +40,20 @@ Toolkit 생성 속성이 생겨도 검증은 기존 IModelValidator를 사용합
 
 샘플의 Fody 패키지와 설정 파일은 제거했습니다. 생성 명령의 XAML 바인딩 이름은 유지하지만, RedditBrowser의 `Next()`·`Prev()`와 통합 테스트 앱의 `TestDispatcher()`를 코드에서 호출했다면 각각 `await NextAsync()`·`await PrevAsync()`·`await TestDispatcherAsync()`로 바꿉니다. Toolkit 명령은 `Execute` 호출 자체에서 실행 조건을 검사하지 않으므로 코드에서 직접 호출할 때는 `CanExecute`를 먼저 확인하세요. WPF 명령 바인딩은 버튼의 실행 조건을 확인합니다.
 
+## 비동기 수명주기 이전
+
+동기 Activate/Deactivate/Close, ActivateItem/CloseItem, 수명주기 훅은 제거했습니다. 해당 Async 메서드를 await하고 훅은 Task를 반환하도록 바꿉니다. ActiveItem은 읽기 전용이며 Items의 직접 변경 대신 AddItemAsync/ActivateItemAsync/CloseItemAsync/ClearAsync를 사용합니다. 생성자에서 화면을 열던 코드는 OnInitialActivatedAsync로 옮깁니다. ActivateWith/DeactivateWith/CloseWith/ConductWith는 제거했으며 Conductor 소유 관계 또는 훅 안의 명시적인 await로 대체합니다.
+
+ShowWindow/ShowDialog/ShowMessageBox는 각각 ShowWindowAsync/ShowDialogAsync/ShowMessageBoxAsync로 이전합니다. Bootstrapper 사용자 정의 시작은 StartAsync/LaunchAsync/DisplayRootViewAsync를 사용합니다.
+
+[라이프사이클 상세](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/Screens)
+
 ## 화면과 View
 
 | 제거·변경한 API | 대체 |
 |---|---|
 | Screen.State | Screen.ScreenState |
-| Screen.TryClose | Screen.RequestClose |
+| Screen.TryClose / RequestClose | await Screen.RequestCloseAsync |
 | 동기 CanClose 재정의 | CanCloseAsync 재정의 |
 | ScreenState.Initial | 새 화면은 Deactivated로 시작 |
 | Screen.View / Screen의 AttachView | WPF IViewManager.BindViewToModel / GetView |
@@ -53,7 +61,7 @@ Toolkit 생성 속성이 생겨도 검증은 기존 IModelValidator를 사용합
 | Execute.InDesignMode | WPF DesignMode.IsEnabled |
 | BindWeak | Bind/BindAndInvoke와 Unbind |
 
-ScreenExtensions.TryClose는 내부 상태 전환용으로 남아 있으며, 제거한 Screen.TryClose 별칭과 다릅니다. 일반 종료 요청은 RequestClose를 사용합니다.
+ScreenExtensions.TryCloseAsync는 종료 확인을 우회하는 하위 상태 전환 API입니다. 일반 종료 요청은 await RequestCloseAsync를 사용합니다.
 
 XAML에서 공통 타입을 `assembly=Stylet`로 직접 참조했다면 `assembly=Stylet.Core`로 바꿉니다. 기존 `https://github.com/canton7/Stylet` XAML 네임스페이스와 WPF 리소스 어셈블리 이름은 유지합니다.
 

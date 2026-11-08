@@ -54,6 +54,7 @@ public class Bootstrapper : Stylet.Bootstrapper<ShellViewModel>
 ```csharp
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using System.Threading.Tasks;
 using Stylet;
 
 namespace DemoApp;
@@ -75,7 +76,7 @@ public partial class ShellViewModel : Screen
     private bool CanGreet() => !string.IsNullOrWhiteSpace(this.Name);
 
     [RelayCommand(CanExecute = nameof(CanGreet))]
-    private void Greet() => this.windows.ShowMessageBox($"안녕하세요, {this.Name}님!");
+    private async Task GreetAsync() => await this.windows.ShowMessageBoxAsync($"안녕하세요, {this.Name}님!");
 }
 ```
 

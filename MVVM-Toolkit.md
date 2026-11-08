@@ -5,7 +5,7 @@
 공통 코어는 CommunityToolkit.Mvvm 8.4.2를 사용합니다.
 
 ```text
-ObservableObject → ValidatingModelBase → Screen → Conductor
+ObservableObject → ObservableRecipient → ValidatingModelBase → Screen → Conductor
 ```
 
 화면 수명주기는 Stylet이 관리하고 속성·명령 구현은 Toolkit을 활용합니다. 검증 없는 일반 모델은 ObservableObject를 직접 상속하면 됩니다.
@@ -105,6 +105,8 @@ private async Task LoadAsync(CancellationToken cancellationToken)
 RedditBrowser의 `NextAsync`·`PrevAsync`는 각각 `NextCommand`·`PrevCommand`를 생성합니다. 명령의 `IsRunning`·`ExecutionTask`로 실행 상태를 확인할 수 있고, 기본 설정에서는 실행 중인 같은 명령의 재실행이 제한됩니다. 다른 명령과의 동시 실행이나 예외 처리 정책까지 자동으로 정해 주지는 않습니다.
 
 Screen을 닫는다고 명령이 자동 취소되지는 않습니다. 종료 정책에 따라 `LoadCommand.Cancel()`을 호출하거나 `CanCloseAsync`에서 작업 종료를 조율합니다.
+
+화면 로딩 자체는 [비동기 활성화 훅](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/Screens#비동기-훅-작성)으로 구현할 수 있습니다. 훅에 전달되는 토큰은 비활성화·종료 때 취소되며 `ActivateAsync` 또는 `ActivateItemAsync` 호출로 완료를 기다립니다. 별도 명령도 같은 수명에 연결하려면 활성화 이후의 `ActivationCancellationToken`과 명령 토큰을 연결합니다. 명령의 실행 상태와 오류는 계속 해당 명령에서 관리합니다.
 
 ## 검증과 스레드
 
