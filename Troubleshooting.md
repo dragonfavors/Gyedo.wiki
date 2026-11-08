@@ -15,6 +15,8 @@
 | 생성 속성·명령을 찾지 못함 | Toolkit 직접 참조, partial 선언, 생성기 진단 |
 | 버튼 상태가 갱신되지 않음 | NotifyCanExecuteChangedFor 또는 NotifyCanExecuteChanged 호출 |
 | 활성화 훅이 끝나기 전에 IsActive가 true | 정상 동작. 완료는 전환 메서드를 await해 확인 |
+| 디스패처의 async 작업이 너무 일찍 끝남 | Action용 Post·Send 대신 InvokeAsync 또는 Execute의 Async 오버로드 사용 |
+| 우선순위가 적용되지 않음 | 현재 UI에서 즉시 실행하는 RunAsync 대신 게시 API 사용 |
 | 화면 전환이 끝나지 않음 | 훅이 취소를 처리하는지, UI Wait/Result나 자기 전환 await가 있는지 |
 | 재활성화가 거절됨 | 실패한 CloseAsync 정리를 먼저 재시도했는지 |
 | 메시지가 오지 않거나 닫힌 VM에도 옴 | 발신 메신저와 [수신 기간](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/Messaging)을 맞췄는지 |

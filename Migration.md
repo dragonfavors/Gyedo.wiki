@@ -52,12 +52,28 @@
 | 생성자에서 Subscribe | Screen의 AlwaysMessenger 자동 등록 |
 | 최초 활성화~닫기 구독 | LongMessenger 자동 등록 |
 | 활성화~비활성화 구독 | Messenger 자동 등록 |
-| PublishOnUIThread | Execute.OnUIThread 안에서 Send |
+| PublishOnUIThread | Execute.Run 안에서 Send |
 | 문자열 채널 | 토큰을 지정한 Register / Send / Unregister |
 
 일반 객체는 IMessenger로 직접 등록·해제합니다. Toolkit은 파생 메시지를 기반 타입 구독자에게 자동 전달하지 않으며, 여러 토큰으로 발행할 때 중복 수신 정책도 앱이 정합니다. 비동기 완료 대기가 필요하면 요청 메시지에 Task로 응답하고 발신자가 기다립니다.
 
 검증은 여전히 `IModelValidator`입니다. Screen에 ObservableValidator 전용 `[NotifyDataErrorInfo]`를 붙이지 않습니다.
+
+## 사용자 정의 Dispatcher
+
+IDispatcher 구현에는 Post·Send의 `DispatchPriority` 인자와 네 가지 InvokeAsync 오버로드를 추가합니다. 기본값은 Lowest입니다. WPF 매핑은 [디스패처 문서](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/Threading-and-Collections)를 참고하세요.
+
+Execute의 기존 긴 이름은 제거했습니다. 동작은 유지하고 이름만 아래처럼 바꿉니다.
+
+| 이전 | 현재 |
+|---|---|
+| Execute.OnUIThreadAsync | Execute.RunAsync |
+| Execute.PostToUIThreadAsync | Execute.InvokeAsync |
+| Execute.OnUIThread | Execute.Run |
+| Execute.PostToUIThread | Execute.Post |
+| Execute.OnUIThreadSync | Execute.Send |
+
+RunAsync는 현재 UI에서 즉시 시작할 수 있고 InvokeAsync는 항상 게시합니다. 두 메서드는 Func<Task>와 Func<Task<T>>도 받으며 내부 작업까지 기다립니다. 콜백 예외는 현재 UI에서 실행하더라도 Task로 전달하므로 await를 try/catch로 감쌉니다.
 
 ## 프로젝트·DI·View
 

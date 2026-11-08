@@ -52,7 +52,7 @@ public class EditorViewModel : Screen, IRecipient<SettingsChanged>
 
 ## 스레드와 메시지 타입
 
-수신은 발신한 스레드에서 실행됩니다. UI 갱신은 필요한 경우 `Execute.OnUIThread`로 전달합니다. `Receive`는 void이며 `Send`가 수신자의 비동기 작업 완료까지 기다리지는 않습니다.
+수신은 발신한 스레드에서 실행됩니다. UI 갱신은 필요한 경우 `Execute.Run`로 전달합니다. `Receive`는 void이며 `Send`가 수신자의 비동기 작업 완료까지 기다리지는 않습니다.
 
 Toolkit은 메시지의 기반 타입 구독자에게 파생 메시지를 자동 전달하지 않습니다. 토큰 채널도 지원하지만 자동 등록은 기본 채널입니다. 특정 채널은 명시적으로 등록·해제해야 합니다.
 
