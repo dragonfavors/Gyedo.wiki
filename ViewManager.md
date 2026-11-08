@@ -1,61 +1,49 @@
 # ViewModel과 View 연결
 
-[문서 목차](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki)
+[문서 홈](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki)
 
-앱이 ViewModel을 만들고, `ViewManager`가 대응하는 View를 찾아 연결합니다. VM은 WPF View 객체를 직접 소유하지 않습니다.
+ViewManager가 VM 이름으로 View를 찾고 DataContext를 연결합니다. 별도 창은 Window, 자식 화면은 보통 UserControl로 만듭니다.
 
-## 기본 이름 규칙
+## 이름 규칙
 
-| ViewModel | View |
+| ViewModel | 기본 View |
 |---|---|
-| `DemoApp.ShellViewModel` | `DemoApp.ShellView` |
-| `DemoApp.ViewModels.ProfileViewModel` | `DemoApp.Views.ProfileView` |
+| DemoApp.ShellViewModel | DemoApp.ShellView |
+| DemoApp.ViewModels.ProfileViewModel | DemoApp.Views.ProfileView |
 
-View는 설정된 ViewAssemblies와 모델 자신의 어셈블리에서 검색합니다. 자식 화면은 보통 `UserControl`, 별도 창은 `Window`로 만듭니다. 이름이 맞아도 타입이 해당 UI 용도에 맞아야 합니다.
+View는 설정한 ViewAssemblies와 VM 자신의 어셈블리에서 찾습니다. 기본 MainWindow를 그대로 쓴다면 이름을 맞춰야 합니다. MainWindowViewModel에 대응하는 기본 이름은 MainWindowView입니다.
 
-`ViewManager`는 View 생성, `InitializeComponent`, `DataContext` 연결을 처리합니다. 기본 MainWindow 이름을 그대로 사용할 때 `MainWindowViewModel`이 자동으로 `MainWindow`에 연결되는 것은 아닙니다. 기본 규칙이면 `MainWindowView`를 찾으므로 이름을 맞추거나 접미사를 설정하세요.
-
-## 이름과 어셈블리 설정
-
-커스텀 Main의 호스트 구성 예:
+커스텀 Main에서 접미사를 바꾸는 예입니다.
 
 ```csharp
 builder.ConfigureStylet(app, views =>
 {
     views.ViewModelNameSuffix = "VM";
     views.ViewNameSuffix = "View";
-    views.ViewAssemblies.Add(typeof(SomeFeatureView).Assembly);
 });
 ```
 
-이 설정은 `MainVM → MainView`를 뜻합니다. `SomeFeatureView`는 앱에서 사용하는 실제 View 타입으로 바꿉니다.
+이 설정은 MainVM을 MainView에 연결합니다. 추가 View 어셈블리는 `views.ViewAssemblies.Add(typeof(SomeView).Assembly)`로 지정합니다. Bootstrapper에서는 원하는 ViewManagerConfig를 서비스로 등록할 수 있습니다.
 
-Bootstrapper에서는 `ConfigureServices`에서 원하는 `ViewManagerConfig`를 등록할 수 있습니다. 기본 ViewFactory는 서비스 등록을 먼저 조회하고, 미등록 View는 생성자 주입으로 생성합니다.
+복잡한 규칙은 ViewManager의 LocateViewForModel을 재정의합니다. [탐색 규칙 샘플](https://github.com/dragonfavors/Stylet.MvvmToolkit/blob/development/Samples/Stylet.Samples.OverridingViewManager/CustomViewManager.cs)
 
-더 복잡한 규칙은 ViewManager를 상속해 `LocateViewForModel`을 재정의합니다. [사용자 지정 탐색 샘플](https://github.com/dragonfavors/Stylet.MvvmToolkit/blob/development/Samples/Stylet.Samples.OverridingViewManager/CustomViewManager.cs)을 참고하세요.
+## 자식 화면 표시
 
-## 콘텐츠에 자식 VM 표시
+XAML에 `xmlns:s="https://github.com/canton7/Stylet"`를 선언합니다.
 
 ```xml
 <ContentControl s:View.Model="{Binding ActiveItem}" />
 ```
 
-`s`는 `https://github.com/canton7/Stylet` 네임스페이스입니다. 대상 컨트롤에는 콘텐츠 속성이 있어야 합니다. `View.Model`로 Window를 콘텐츠 안에 넣을 수는 없으며, 창 표시는 WindowManager를 사용합니다.
+ViewManager가 View를 생성·초기화하고 콘텐츠에 넣습니다. Window는 콘텐츠 안에 넣을 수 없으므로 [WindowManager](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/Windows-and-Dialogs)를 사용합니다.
 
-## View 재사용과 해제
+## 재사용과 해제
 
-- Screen처럼 `IScreenState`를 구현한 모델은 연결된 View를 재사용합니다.
-- 일반 POCO 모델은 표시할 때마다 새 View를 만들 수 있습니다.
-- 같은 Screen을 두 컨테이너에 동시에 표시하려면 각각의 VM 인스턴스를 사용합니다.
-- Screen이 닫히면 이전 View 캐시와 로딩 연결을 해제합니다. 비활성화만 할 때는 재사용할 수 있도록 유지합니다.
-- 닫힌 뒤 다시 활성화하는 VM은 폐기되지 않은 객체여야 합니다.
+- Screen처럼 IScreenState를 구현한 VM은 View를 캐시합니다. 비활성화에서는 유지하고 닫을 때 해제합니다.
+- 하나의 Screen/View를 두 부모 위치에 동시에 넣지 않습니다. 별도 VM 인스턴스를 사용하세요.
+- 일반 POCO 모델은 캐시하지 않아 여러 View를 만들 수 있습니다.
+- `IViewManager.GetView(vm)`으로 연결된 View를 조회하고, 직접 만든 View는 `BindViewToModel(view, vm)`으로 연결합니다.
 
-WPF 전용 코드에서 연결된 View를 조회할 때는 `IViewManager.GetView(model)`을 사용합니다. 미연결 모델과 일반 POCO 모델에는 null이 반환될 수 있습니다.
+코어 Screen은 WPF View를 보관하지 않습니다. 선택적 WPF IViewAware는 별도 계약입니다.
 
-직접 생성한 View를 연결하려면 `BindViewToModel(view, model)`을 사용합니다. WPF 커스텀 모델의 선택적 `IViewAware`도 남아 있지만, 공통 `Screen`과 `IScreen`은 이 인터페이스를 상속하지 않습니다.
-
-## View 로딩
-
-WPF의 Loaded를 공통 `IViewLifecycleAware.ViewLoaded()`로 전달합니다. 이 알림 자체가 VM을 활성화하지 않습니다. Screen의 종료 요청은 `ViewReleaseRequested`를 통해 종료 콜백보다 먼저 이전 연결을 해제합니다.
-
-디자인 모드와 View를 찾지 못하는 문제는 [기타 도구](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/Utilities)와 [문제 해결](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/Troubleshooting)을 참고하세요.
+Loaded 이벤트는 `IViewLifecycleAware.ViewLoadedAsync()`를 통해 `OnViewLoadedAsync()`로 전달합니다. 이 호출 자체가 화면을 활성화하지는 않습니다. 종료 시에는 `OnClosedAsync` 전에 ViewReleaseRequested로 이전 연결을 해제합니다.

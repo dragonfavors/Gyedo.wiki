@@ -1,8 +1,8 @@
 # 빠른 시작
 
-[문서 목차](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki)
+[문서 홈](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki)
 
-Windows와 .NET 10 SDK를 준비합니다. 이 예시는 일반 WPF 프로젝트 `DemoApp`에 현재 저장소를 연결합니다. 자동 생성된 기본 파일은 아래 내용으로 바꾸거나 이름을 변경합니다.
+Windows와 .NET 10 SDK에서 첫 WPF 앱을 만듭니다. 아래 파일을 작성하면 호스트 시작, VM 활성화, 창 표시와 종료 정리가 연결됩니다.
 
 ## 1. 프로젝트와 참조
 
@@ -35,7 +35,7 @@ dotnet add package CommunityToolkit.Mvvm --version 8.4.2
 </Application>
 ```
 
-XAML의 `https://github.com/canton7/Stylet`은 어셈블리에 등록된 네임스페이스 이름입니다. 해당 주소에서 코드를 내려받는 동작이 아닙니다.
+기존 XAML 네임스페이스 주소는 그대로 사용합니다.
 
 ## 3. Bootstrapper.cs
 
@@ -76,7 +76,10 @@ public partial class ShellViewModel : Screen
     private bool CanGreet() => !string.IsNullOrWhiteSpace(this.Name);
 
     [RelayCommand(CanExecute = nameof(CanGreet))]
-    private async Task GreetAsync() => await this.windows.ShowMessageBoxAsync($"안녕하세요, {this.Name}님!");
+    private async Task GreetAsync()
+    {
+        await this.windows.ShowMessageBoxAsync($"안녕하세요, {this.Name}님!");
+    }
 }
 ```
 
@@ -117,7 +120,7 @@ public partial class ShellView : Window
 dotnet run
 ```
 
-호스트 서비스가 시작된 뒤 `ShellViewModel`을 생성하고 이름이 대응하는 `ShellView`를 표시합니다. DataContext와 창 제목도 연결합니다. 닫을 때는 화면 종료 후 호스트를 정리합니다.
+이름을 입력하면 인사 버튼이 활성화됩니다. 호스트가 시작되고 VM 활성화가 끝난 뒤 창을 표시하며, 닫을 때는 화면 정리 후 호스트를 종료합니다.
 
 `Main`에서 업데이트·권한·단일 실행 검사부터 제어하려면 [커스텀 Main](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/Custom-Main)을 사용하세요. 두 초기화 방식을 동시에 적용하지 않습니다.
 
@@ -131,8 +134,6 @@ dotnet pack Stylet/Stylet.csproj -c Release -o artifacts/packages
 dotnet pack StyletTemplates/StyletTemplates.csproj -c Release -o artifacts/packages
 ```
 
-앱의 NuGet 원본에 위 출력 폴더와 필요한 외부 패키지 원본을 추가합니다. 버전은 프로젝트의 `VersionPrefix`를 확인합니다. 현재 기본값은 `0.0.0`이며, 이는 공개 배포 버전을 뜻하지 않습니다.
-
-저장소의 템플릿 소스를 `dotnet new install <경로>`로 설치할 수도 있습니다. 생성된 프로젝트는 이 포크의 `Stylet` 패키지를 요구하므로, 로컬 패키지 원본을 설정하거나 해당 패키지 참조를 프로젝트 참조로 교체하세요.
+앱의 NuGet 원본에 출력 폴더를 추가합니다. 버전은 프로젝트의 VersionPrefix를 확인하세요. 현재 기본값 0.0.0은 공개 배포 버전이 아닙니다. 템플릿도 이 포크의 패키지 또는 프로젝트 참조를 사용해야 합니다.
 
 [샘플 Hello](https://github.com/dragonfavors/Stylet.MvvmToolkit/blob/development/Samples/Stylet.Samples.Hello/ShellViewModel.cs) · [다음: 호스트와 DI](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/Hosting-and-DI)
