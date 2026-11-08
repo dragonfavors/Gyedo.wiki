@@ -24,6 +24,8 @@
 
 `OnInitialActivatedAsync`·`OnActivatedAsync`에서는 IsActive가 true이고, `OnDeactivatedAsync`에서는 false입니다. `OnClosedAsync`에서는 ScreenState가 Closed입니다. **상태와 작업 완료는 다릅니다. 완료는 반환 Task 또는 완료 이벤트로 확인합니다.**
 
+수신 기간은 `Messenger`(활성화~비활성화), `LongMessenger`(최초 활성화 시작~닫기), `AlwaysMessenger`(생성된 인스턴스가 살아 있는 동안) 중에서 선택합니다. LongMessenger는 초기화 훅 전에 등록하고 종료 훅 전에 해제하며, 비활성화·초기화 실패에서는 유지합니다. AlwaysMessenger는 닫힌 뒤에도 인스턴스가 살아 있으면 수신합니다. 두 메신저는 별도의 공유 약한 참조 메신저입니다. [사용 예제](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/Messaging#수신-기간-선택)를 참고하세요.
+
 ## 비동기 훅 작성
 
 ```csharp
