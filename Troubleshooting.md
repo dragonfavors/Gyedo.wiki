@@ -45,12 +45,14 @@ dotnet build Samples/Stylet.Samples.sln
 | [TabNavigation](https://github.com/dragonfavors/Stylet.MvvmToolkit/tree/development/Samples/Stylet.Samples.TabNavigation) | OneActive 탭 |
 | [NavigationController](https://github.com/dragonfavors/Stylet.MvvmToolkit/tree/development/Samples/Stylet.Samples.NavigationController) | 앱의 탐색 서비스와 VM 팩터리 |
 | [MasterDetail](https://github.com/dragonfavors/Stylet.MvvmToolkit/tree/development/Samples/Stylet.Samples.MasterDetail) | 목록 선택과 상세 화면 |
-| [ModelValidation](https://github.com/dragonfavors/Stylet.MvvmToolkit/tree/development/Samples/Stylet.Samples.ModelValidation) | FluentValidation 어댑터 |
+| [ModelValidation](https://github.com/dragonfavors/Stylet.MvvmToolkit/tree/development/Samples/Stylet.Samples.ModelValidation) | Toolkit 생성 속성, FluentValidation 어댑터, 제출 버튼 상태 갱신 |
 | [OverridingViewManager](https://github.com/dragonfavors/Stylet.MvvmToolkit/tree/development/Samples/Stylet.Samples.OverridingViewManager) | 사용자 지정 View 탐색 |
 | [DesignMode](https://github.com/dragonfavors/Stylet.MvvmToolkit/tree/development/Samples/Stylet.Samples.DesignMode) | XAML 디자이너 지원 |
-| [RedditBrowser](https://github.com/dragonfavors/Stylet.MvvmToolkit/tree/development/Samples/Stylet.Samples.RedditBrowser) | 메시징·복합 화면. 외부 서비스 상태에 영향을 받음 |
+| [RedditBrowser](https://github.com/dragonfavors/Stylet.MvvmToolkit/tree/development/Samples/Stylet.Samples.RedditBrowser) | Toolkit 생성 속성·비동기 명령, 메시징·복합 화면. 외부 서비스 상태에 영향을 받음 |
 
-현재 RedditBrowser의 오래된 Newtonsoft.Json 의존성에는 NuGet 취약성 경고가 있으며, ModelValidation에는 Fody 경고가 남아 있습니다. 해당 샘플을 앱에 가져갈 때 패키지와 동작을 별도로 확인합니다.
+Fody 의존성과 설정 파일은 제거했습니다. RedditBrowser의 오래된 Newtonsoft.Json 간접 의존성에는 NuGet 취약성 경고가 남아 있습니다. 해당 샘플을 앱에 가져갈 때 패키지와 동작을 별도로 확인합니다.
+
+`SampleToolkitTests`는 외부 Reddit API 호출 없이 입력·선택 변경에 따른 버튼 상태, 페이지 이동 명령의 실행 상태, 비밀번호 확인 재검증, 제출 버튼 알림의 디스패처 전달을 검증합니다.
 
 ## 범위와 제한
 

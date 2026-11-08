@@ -92,6 +92,8 @@ services.AddTransient<IModelValidator<ProfileViewModel>, ProfileValidator>();
 
 저장 버튼의 실행 조건을 HasErrors에 연결했다면, 검증 결과 변경 후 명령의 `NotifyCanExecuteChanged()`도 호출해야 합니다. 자동 오류 표시가 명령의 실행 조건까지 자동 갱신하는 것은 아닙니다.
 
+ModelValidation 샘플은 Fody 없이 생성 속성을 사용합니다. `OnValidationStateChanged`에서 `CanSubmit` 변경을 알리고 `Execute.OnUIThread(SubmitCommand.NotifyCanExecuteChanged)`로 제출 버튼을 갱신합니다. 자동 검증을 켜고 끌 때도 같은 알림을 보냅니다. 비밀번호 변경 시 비밀번호 확인 항목을 재검증하는 연결도 유지합니다.
+
 ## 비동기 검증 시 주의점
 
 검증 어댑터가 Task를 반환하므로 원격 조회도 구현할 수 있습니다. 속성 변경에서 시작한 자동 검증을 setter 호출자가 await할 수는 없습니다. 저장 직전의 확정 검증에는 `await ValidateAsync()`를 사용합니다.

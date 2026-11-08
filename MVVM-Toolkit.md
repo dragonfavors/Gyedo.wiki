@@ -76,6 +76,10 @@ public partial class EditorViewModel : Screen
 
 `CanSave`라는 이름만으로 자동 연결되지 않습니다. `CanExecute`를 명시하고, 조건이 달라질 때 생성 특성 또는 `SaveCommand.NotifyCanExecuteChanged()`로 갱신합니다.
 
+샘플과 통합 테스트 앱의 자체 `DelegateCommand`는 제거했습니다. 생성 명령의 이름은 기존 XAML 바인딩과 같으며, 매개변수가 있는 메서드는 해당 타입의 명령을 생성합니다. 예를 들어 `RemoveEmployee(EmployeeModel item)`은 `RemoveEmployeeCommand`를 생성하고 XAML의 `CommandParameter`를 받습니다.
+
+Fody가 사용되던 ModelValidation과 RedditBrowser도 `[ObservableProperty]`로 전환했습니다. Fody 패키지와 `FodyWeavers` 설정은 더 이상 필요하지 않습니다. Fody가 추론하던 종속 속성은 `[NotifyPropertyChangedFor]`, 버튼 상태는 `[NotifyCanExecuteChangedFor]` 또는 직접 알림으로 연결합니다. 샘플 프로젝트의 Toolkit 직접 참조는 `Samples/Directory.Build.props`에서 공통으로 제공합니다.
+
 ## 비동기 명령
 
 Task 반환 메서드에 RelayCommand를 붙이면 비동기 명령을 생성합니다. 다음은 VM 안에 작성하는 예입니다.
@@ -98,6 +102,8 @@ private async Task LoadAsync(CancellationToken cancellationToken)
 
 `LoadCommand`와 `LoadCancelCommand`를 사용할 수 있습니다. `System`, `System.Threading`, `System.Threading.Tasks`를 추가합니다. 업무 예외는 명령에서 처리하고, 취소와 오류를 구분하세요.
 
+RedditBrowser의 `NextAsync`·`PrevAsync`는 각각 `NextCommand`·`PrevCommand`를 생성합니다. 명령의 `IsRunning`·`ExecutionTask`로 실행 상태를 확인할 수 있고, 기본 설정에서는 실행 중인 같은 명령의 재실행이 제한됩니다. 다른 명령과의 동시 실행이나 예외 처리 정책까지 자동으로 정해 주지는 않습니다.
+
 Screen을 닫는다고 명령이 자동 취소되지는 않습니다. 종료 정책에 따라 `LoadCommand.Cancel()`을 호출하거나 `CanCloseAsync`에서 작업 종료를 조율합니다.
 
 ## 검증과 스레드
@@ -106,4 +112,4 @@ Screen을 닫는다고 명령이 자동 취소되지는 않습니다. 종료 정
 
 `PropertyChangedDispatcher`는 Screen/ValidatingModelBase의 PropertyChanged·ErrorsChanged 알림에 적용됩니다. PropertyChanging, 생성 변경 훅, 명령 상태 알림을 모두 UI 스레드로 옮겨 주지는 않습니다. [스레드와 컬렉션](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/Threading-and-Collections)의 방식으로 UI 변경 작업 자체를 조율하세요.
 
-[Hello 샘플](https://github.com/dragonfavors/Stylet.MvvmToolkit/blob/development/Samples/Stylet.Samples.Hello/ShellViewModel.cs)
+[Hello 샘플](https://github.com/dragonfavors/Stylet.MvvmToolkit/blob/development/Samples/Stylet.Samples.Hello/ShellViewModel.cs) · [RedditBrowser 명령](https://github.com/dragonfavors/Stylet.MvvmToolkit/blob/development/Samples/Stylet.Samples.RedditBrowser/Pages/PostsViewModel.cs)

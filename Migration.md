@@ -31,10 +31,14 @@ Microsoft DI의 객체 소유권은 이전 컨테이너와 다를 수 있습니�
 | `{s:Action Save}` | `{Binding SaveCommand}` |
 | View.ActionTarget | 명령의 바인딩 대상을 명시 |
 | CanSave 이름 규칙 | RelayCommand의 CanExecute 설정과 상태 갱신 |
+| 샘플의 DelegateCommand | partial 클래스의 [RelayCommand] 메서드 |
+| 샘플의 PropertyChanged.Fody | [ObservableProperty]와 명시적인 종속 속성·명령 알림 |
 
 BindableCollection.Refresh는 유지합니다. LabelledValue는 ObservableObject를 직접 상속하며 PropertyChangedDispatcher가 없습니다.
 
 Toolkit 생성 속성이 생겨도 검증은 기존 IModelValidator를 사용합니다. Screen은 ObservableValidator가 아니므로 NotifyDataErrorInfo 특성을 그대로 추가할 수 없습니다.
+
+샘플의 Fody 패키지와 설정 파일은 제거했습니다. 생성 명령의 XAML 바인딩 이름은 유지하지만, RedditBrowser의 `Next()`·`Prev()`와 통합 테스트 앱의 `TestDispatcher()`를 코드에서 호출했다면 각각 `await NextAsync()`·`await PrevAsync()`·`await TestDispatcherAsync()`로 바꿉니다. Toolkit 명령은 `Execute` 호출 자체에서 실행 조건을 검사하지 않으므로 코드에서 직접 호출할 때는 `CanExecute`를 먼저 확인하세요. WPF 명령 바인딩은 버튼의 실행 조건을 확인합니다.
 
 ## 화면과 View
 
