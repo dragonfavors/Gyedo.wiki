@@ -40,6 +40,16 @@ dotnet build Samples/Stylet.Samples.sln
 
 코어 테스트는 .NET 10 SDK로 실행합니다. WPF·샘플·템플릿은 Windows가 필요합니다. 패키지 복원이 실패하면 NuGet 원본과 접근 권한을 확인합니다.
 
+### 실제 WPF UI 흐름만 실행
+
+```powershell
+dotnet test StyletUnitTests/StyletUnitTests.csproj --filter "TestCategory=WpfIntegration"
+```
+
+[WpfUiFlowTests](https://github.com/dragonfavors/Stylet.MvvmToolkit/blob/development/StyletUnitTests/WpfUiFlowTests.cs)는 실제 창·ViewManager·WindowManager·기본 탭 스타일을 구동합니다. 화면 밖에 창을 표시하고 UI Automation 버튼 호출과 컨트롤 선택으로 검증합니다.
+
+창·바인딩, 모달 결과, 메시지 박스, 탭 전환 실패 복구, 로딩 중 종료, 종료 거절·재시도, 세 메신저, 우선순위에 따른 UI 갱신을 확인합니다. 고정 시간만 기다리지 않고 UI 이벤트와 Task 완료를 기다리며 테스트 종료 시 창을 정리합니다.
+
 ## 샘플 선택
 
 | 샘플 | 확인할 내용 |
