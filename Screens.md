@@ -1,6 +1,6 @@
 # 화면 생명주기
 
-[문서 홈](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki)
+[문서 홈](https://github.com/dragonfavors/Gyedo/wiki)
 
 **상태 변경 → 비동기 훅 대기 → 완료 이벤트 → 호출한 Task 완료** 순서입니다. `OnActivatedAsync()` 안에서는 이미 `IsActive == true`이지만, 작업 완료는 `await ActivateAsync()`로 확인합니다.
 
@@ -54,7 +54,7 @@ public class ContentViewModel : Screen
 - 일반 닫기: `await RequestCloseAsync()` 또는 부모의 `CloseItemAsync(item)`. `CanCloseAsync()`가 거절하면 false, 종료·부모 정리까지 끝나면 true입니다.
 - 종료 조건을 추가할 때는 `CanCloseAsync()`를 재정의합니다. Conductor에서는 자식 검사도 필요하므로 `base.CanCloseAsync()` 결과를 확인합니다.
 - 직접 호출하는 `CloseAsync()`·`TryCloseAsync()`는 종료 확인을 우회합니다.
-- Conductor는 종료 후 부모 연결을 해제하고, `DisposeChildren == true`이면 `IAsyncDisposable`을 우선 사용해 폐기합니다. DI 소유 객체는 [소유권 규칙](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/Hosting-and-DI)을 따릅니다.
+- Conductor는 종료 후 부모 연결을 해제하고, `DisposeChildren == true`이면 `IAsyncDisposable`을 우선 사용해 폐기합니다. DI 소유 객체는 [소유권 규칙](https://github.com/dragonfavors/Gyedo/wiki/Hosting-and-DI)을 따릅니다.
 
 ## 취소와 실패
 
@@ -73,6 +73,6 @@ public class ContentViewModel : Screen
 
 `OnViewLoadedAsync()`는 실제 View의 Loaded 알림이며 같은 화면의 작업과 순차 실행합니다. 창은 활성화 완료 후 표시하므로 활성화 훅에서 Loaded를 기다리지 않습니다.
 
-Screen은 `ObservableRecipient` 기반입니다. 세 메신저의 수신 기간은 [메시징](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/Messaging)을 참고하세요. 임의의 명령·타이머·백그라운드 작업은 수명주기 Task에 자동 포함되지 않으며 필요한 정리는 훅에서 기다립니다.
+Screen은 `ObservableRecipient` 기반입니다. 세 메신저의 수신 기간은 [메시징](https://github.com/dragonfavors/Gyedo/wiki/Messaging)을 참고하세요. 임의의 명령·타이머·백그라운드 작업은 수명주기 Task에 자동 포함되지 않으며 필요한 정리는 훅에서 기다립니다.
 
-상태 전환은 UI 스레드에서 호출합니다. `await`가 작업을 자동으로 백그라운드에 옮기지는 않습니다. [스레드 처리](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/Threading-and-Collections)
+상태 전환은 UI 스레드에서 호출합니다. `await`가 작업을 자동으로 백그라운드에 옮기지는 않습니다. [스레드 처리](https://github.com/dragonfavors/Gyedo/wiki/Threading-and-Collections)

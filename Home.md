@@ -12,26 +12,26 @@
 
 ## 시작하기
 
-1. [빠른 시작](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/Quick-Start)으로 첫 WPF 앱을 만듭니다.
-2. [화면 생명주기](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/Screens)와 [화면 전환](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/Conductors)을 확인합니다.
-3. 앱이 Main과 호스트를 직접 구성해야 하면 [커스텀 Main](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/Custom-Main)을 사용합니다.
+1. [빠른 시작](https://github.com/dragonfavors/Gyedo/wiki/Quick-Start)으로 첫 WPF 앱을 만듭니다.
+2. [화면 생명주기](https://github.com/dragonfavors/Gyedo/wiki/Screens)와 [화면 전환](https://github.com/dragonfavors/Gyedo/wiki/Conductors)을 확인합니다.
+3. 앱이 Main과 호스트를 직접 구성해야 하면 [커스텀 Main](https://github.com/dragonfavors/Gyedo/wiki/Custom-Main)을 사용합니다.
 
 ## 기능 찾기
 
 | 문서 | 다루는 내용 |
 |---|---|
-| [호스트와 DI](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/Hosting-and-DI) | 서비스 등록, Scope, 앱 종료와 객체 폐기 |
-| [Toolkit 속성과 명령](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/MVVM-Toolkit) | 생성 속성, 버튼 실행 조건, 비동기 명령 |
-| [화면 생명주기](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/Screens) | 상태·훅·이벤트 순서, 종료 확인, 실패·취소 |
-| [화면 전환과 탭](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/Conductors) | 단일 화면, 탭, 여러 화면, 뒤로 가기 |
-| [View 연결](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/ViewManager) | 이름 규칙, 자식 화면 표시, View 재사용 |
-| [창과 대화상자](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/Windows-and-Dialogs) | 창 표시, 결과 반환, 메시지 박스 |
-| [메시징](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/Messaging) | 세 수신 기간, 발신 예제, 비동기 응답 |
-| [입력 검증](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/Validation) | IModelValidator, 오류 표시, 저장 전 검증 |
-| [스레드와 컬렉션](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/Threading-and-Collections) | UI 전달, 속성 알림, BindableCollection |
-| [기타 도구](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/Utilities) | 속성 구독, 컨버터, 디자인 모드, 로깅 |
-| [이전 안내](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/Migration) | 제거·변경한 API와 대체 방법 |
-| [문제 해결](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/Troubleshooting) | 증상별 확인 사항, 빌드·테스트, 샘플 |
+| [호스트와 DI](https://github.com/dragonfavors/Gyedo/wiki/Hosting-and-DI) | 서비스 등록, Scope, 앱 종료와 객체 폐기 |
+| [Toolkit 속성과 명령](https://github.com/dragonfavors/Gyedo/wiki/MVVM-Toolkit) | 생성 속성, 버튼 실행 조건, 비동기 명령 |
+| [화면 생명주기](https://github.com/dragonfavors/Gyedo/wiki/Screens) | 상태·훅·이벤트 순서, 종료 확인, 실패·취소 |
+| [화면 전환과 탭](https://github.com/dragonfavors/Gyedo/wiki/Conductors) | 단일 화면, 탭, 여러 화면, 뒤로 가기 |
+| [View 연결](https://github.com/dragonfavors/Gyedo/wiki/ViewManager) | 이름 규칙, 자식 화면 표시, View 재사용 |
+| [창과 대화상자](https://github.com/dragonfavors/Gyedo/wiki/Windows-and-Dialogs) | 창 표시, 결과 반환, 메시지 박스 |
+| [메시징](https://github.com/dragonfavors/Gyedo/wiki/Messaging) | 세 수신 기간, 발신 예제, 비동기 응답 |
+| [입력 검증](https://github.com/dragonfavors/Gyedo/wiki/Validation) | IModelValidator, 오류 표시, 저장 전 검증 |
+| [스레드와 컬렉션](https://github.com/dragonfavors/Gyedo/wiki/Threading-and-Collections) | UI 전달, 속성 알림, BindableCollection |
+| [기타 도구](https://github.com/dragonfavors/Gyedo/wiki/Utilities) | 속성 구독, 컨버터, 디자인 모드, 로깅 |
+| [이전 안내](https://github.com/dragonfavors/Gyedo/wiki/Migration) | 제거·변경한 API와 대체 방법 |
+| [문제 해결](https://github.com/dragonfavors/Gyedo/wiki/Troubleshooting) | 증상별 확인 사항, 빌드·테스트, 샘플 |
 
 ## 구성과 지원 범위
 

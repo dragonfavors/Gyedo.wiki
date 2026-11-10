@@ -1,6 +1,6 @@
 # 빠른 시작
 
-[문서 홈](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki)
+[문서 홈](https://github.com/dragonfavors/Gyedo/wiki)
 
 Windows와 .NET 10 SDK에서 첫 WPF 앱을 만듭니다. 아래 파일을 작성하면 호스트 시작, VM 활성화, 창 표시와 종료 정리가 연결됩니다.
 
@@ -47,7 +47,7 @@ public class Bootstrapper : Gyedo.Bootstrapper<ShellViewModel>
 }
 ```
 
-기본 루트 VM과 화면 관리 서비스는 자동 등록됩니다. 다른 생성자 의존성은 [ConfigureServices](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/Hosting-and-DI)에서 등록합니다.
+기본 루트 VM과 화면 관리 서비스는 자동 등록됩니다. 다른 생성자 의존성은 [ConfigureServices](https://github.com/dragonfavors/Gyedo/wiki/Hosting-and-DI)에서 등록합니다.
 
 ## 4. ShellViewModel.cs
 
@@ -122,7 +122,7 @@ dotnet run
 
 이름을 입력하면 인사 버튼이 활성화됩니다. 호스트가 시작되고 VM 활성화가 끝난 뒤 창을 표시하며, 닫을 때는 화면 정리 후 호스트를 종료합니다.
 
-`Main`에서 업데이트·권한·단일 실행 검사부터 제어하려면 [커스텀 Main](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/Custom-Main)을 사용하세요. 두 초기화 방식을 동시에 적용하지 않습니다.
+`Main`에서 업데이트·권한·단일 실행 검사부터 제어하려면 [커스텀 Main](https://github.com/dragonfavors/Gyedo/wiki/Custom-Main)을 사용하세요. 두 초기화 방식을 동시에 적용하지 않습니다.
 
 ## 로컬 패키지와 템플릿
 
@@ -145,4 +145,4 @@ dotnet run --project MyGyedoApp
 
 생성된 앱은 `Gyedo.Wpf` 패키지를 참조하고, `Gyedo.Core`는 종속성으로 포함됩니다.
 
-[샘플 Hello](https://github.com/dragonfavors/Stylet.MvvmToolkit/blob/development/Samples/Gyedo.Samples.Hello/ShellViewModel.cs) · [다음: 호스트와 DI](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/Hosting-and-DI)
+[샘플 Hello](https://github.com/dragonfavors/Gyedo/blob/development/Samples/Gyedo.Samples.Hello/ShellViewModel.cs) · [다음: 호스트와 DI](https://github.com/dragonfavors/Gyedo/wiki/Hosting-and-DI)

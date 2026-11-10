@@ -1,6 +1,6 @@
 # 메시징
 
-[문서 홈](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki)
+[문서 홈](https://github.com/dragonfavors/Gyedo/wiki)
 
 VM은 `IRecipient<TMessage>`로 수신 코드를 작성하고, **발신할 메신저로 수신 기간을 선택**합니다.
 
@@ -67,10 +67,10 @@ var request = new OpenSubredditRequest(this.Subreddit, this.SelectedSortMode);
 var results = await this.AlwaysMessenger.Send(request).GetResponsesAsync();
 ```
 
-`OpenSubredditRequest`는 샘플의 `AsyncCollectionRequestMessage<bool>` 파생 타입입니다. Shell은 Receive에서 `request.Reply(this.OpenSubredditAsync(request))`로 응답하며, 탐색 실패·취소는 false로 반환합니다. 생성자 구독과 같은 수신 기간을 유지하려고 AlwaysMessenger를 사용합니다. [발신](https://github.com/dragonfavors/Stylet.MvvmToolkit/blob/development/Samples/Gyedo.Samples.RedditBrowser/Pages/TaskbarViewModel.cs) · [수신](https://github.com/dragonfavors/Stylet.MvvmToolkit/blob/development/Samples/Gyedo.Samples.RedditBrowser/Pages/ShellViewModel.cs)
+`OpenSubredditRequest`는 샘플의 `AsyncCollectionRequestMessage<bool>` 파생 타입입니다. Shell은 Receive에서 `request.Reply(this.OpenSubredditAsync(request))`로 응답하며, 탐색 실패·취소는 false로 반환합니다. 생성자 구독과 같은 수신 기간을 유지하려고 AlwaysMessenger를 사용합니다. [발신](https://github.com/dragonfavors/Gyedo/blob/development/Samples/Gyedo.Samples.RedditBrowser/Pages/TaskbarViewModel.cs) · [수신](https://github.com/dragonfavors/Gyedo/blob/development/Samples/Gyedo.Samples.RedditBrowser/Pages/ShellViewModel.cs)
 
 ## DI와 이전 코드
 
 호스트는 `IMessenger`를 Singleton으로 등록하며 기본값은 `WeakReferenceMessenger.Default`입니다. 앱이 먼저 등록한 구현은 유지합니다. 사용자 지정 활성 메신저는 VM에 주입해 `base(validator, messenger)`로 전달합니다. LongMessenger·AlwaysMessenger에는 영향을 주지 않습니다.
 
-기존 EventAggregator API는 제거했습니다. [이전표](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/Migration#eventaggregator에서-이전)에서 수신 기간·메시지 타입·채널·UI 전달 차이를 확인하세요.
+기존 EventAggregator API는 제거했습니다. [이전표](https://github.com/dragonfavors/Gyedo/wiki/Migration#eventaggregator에서-이전)에서 수신 기간·메시지 타입·채널·UI 전달 차이를 확인하세요.

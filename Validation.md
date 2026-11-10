@@ -1,6 +1,6 @@
 # 입력 검증
 
-[문서 홈](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki)
+[문서 홈](https://github.com/dragonfavors/Gyedo/wiki)
 
 Screen은 `IModelValidator`의 검증 결과를 `HasErrors`, `GetErrors`, `ErrorsChanged`로 전달합니다. Toolkit의 ObservableValidator는 아니므로 `[NotifyDataErrorInfo]`를 붙이지 않습니다.
 
@@ -86,4 +86,4 @@ services.AddTransient<IModelValidator<ProfileViewModel>, ProfileValidator>();
 
 HasErrors를 버튼 실행 조건으로 쓰면 검증 결과 변경 후 `NotifyCanExecuteChanged()`도 호출합니다. 속성·오류 알림에는 PropertyChangedDispatcher가 적용되지만 명령 알림까지 자동 전달하지는 않습니다.
 
-[FluentValidation 샘플](https://github.com/dragonfavors/Stylet.MvvmToolkit/blob/development/Samples/Gyedo.Samples.ModelValidation/Pages/UserViewModel.cs)에서 제출 버튼 갱신과 비밀번호 확인 재검증을 볼 수 있습니다.
+[FluentValidation 샘플](https://github.com/dragonfavors/Gyedo/blob/development/Samples/Gyedo.Samples.ModelValidation/Pages/UserViewModel.cs)에서 제출 버튼 갱신과 비밀번호 확인 재검증을 볼 수 있습니다.

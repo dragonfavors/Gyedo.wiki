@@ -1,10 +1,10 @@
 # 커스텀 Main
 
-[문서 홈](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki)
+[문서 홈](https://github.com/dragonfavors/Gyedo/wiki)
 
 업데이트 확인·단일 실행 검사처럼 WPF 실행 전 작업이 필요할 때 사용합니다. 앱이 Main과 호스트를 만들고 Gyedo가 비동기 시작·정리를 연결합니다.
 
-실행 가능한 전체 예제는 [CustomStartup](https://github.com/dragonfavors/Stylet.MvvmToolkit/blob/development/Samples/Gyedo.Samples.CustomStartup/App.xaml.cs)에 있습니다.
+실행 가능한 전체 예제는 [CustomStartup](https://github.com/dragonfavors/Gyedo/blob/development/Samples/Gyedo.Samples.CustomStartup/App.xaml.cs)에 있습니다.
 
 ## 진입점 설정
 
@@ -99,4 +99,4 @@ app.Host = builder.Build();
 
 호스트를 미리 빌드해도 WPF 수명 연결은 StartGyedoAsync 시점에 수행합니다. VM과 업무 서비스는 명시적으로 등록하세요.
 
-[다음: 호스트와 DI](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/Hosting-and-DI)
+[다음: 호스트와 DI](https://github.com/dragonfavors/Gyedo/wiki/Hosting-and-DI)

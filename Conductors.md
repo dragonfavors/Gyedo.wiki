@@ -1,6 +1,6 @@
 # 화면 전환과 탭
 
-[문서 홈](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki)
+[문서 홈](https://github.com/dragonfavors/Gyedo/wiki)
 
 Conductor는 자식 화면을 소유하고 **전환·종료·폐기 완료를 기다립니다.** `ActiveItem`과 `Items`는 읽기 전용입니다.
 
@@ -40,7 +40,7 @@ public partial class ShellViewModel : Conductor<IScreen>
 }
 ```
 
-자식 View는 보통 UserControl로 만들고 `<ContentControl g:View.Model="{Binding ActiveItem}" />`로 표시합니다. [View 연결](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/ViewManager)
+자식 View는 보통 UserControl로 만들고 `<ContentControl g:View.Model="{Binding ActiveItem}" />`로 표시합니다. [View 연결](https://github.com/dragonfavors/Gyedo/wiki/ViewManager)
 
 ## 탭 예제
 
@@ -77,7 +77,7 @@ public class TabsViewModel : Conductor<IScreen>.Collection.OneActive
 | StackNavigation 뒤로 이동 | `await GoBackAsync()` |
 | StackNavigation 이전 이력만 닫기 | `await ClearAsync()` |
 
-종료가 거절되면 false를 반환합니다. `DisposeChildren`은 기본 true이며 종료 완료 후 부모 연결을 해제하고 폐기합니다. DI 소유 VM에는 [폐기 책임](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/Hosting-and-DI)을 맞추세요.
+종료가 거절되면 false를 반환합니다. `DisposeChildren`은 기본 true이며 종료 완료 후 부모 연결을 해제하고 폐기합니다. DI 소유 VM에는 [폐기 책임](https://github.com/dragonfavors/Gyedo/wiki/Hosting-and-DI)을 맞추세요.
 
 한 화면은 한 부모가 소유합니다. 다른 부모의 화면을 가져오거나 자식 활성화 훅에서 부모 탐색을 다시 기다리면 예외가 발생합니다.
 

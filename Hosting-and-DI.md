@@ -1,12 +1,12 @@
 # 호스트와 DI
 
-[문서 홈](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki)
+[문서 홈](https://github.com/dragonfavors/Gyedo/wiki)
 
 Generic Host가 설정·서비스 시작·종료를 관리하고 Microsoft DI가 객체를 생성합니다. 공통 코어에는 호스트나 DI 컨테이너가 없습니다.
 
 ## 서비스 등록
 
-[빠른 시작](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/Quick-Start)의 Bootstrapper에 필요한 등록을 추가합니다.
+[빠른 시작](https://github.com/dragonfavors/Gyedo/wiki/Quick-Start)의 Bootstrapper에 필요한 등록을 추가합니다.
 
 ```csharp
 using Microsoft.Extensions.DependencyInjection;
@@ -39,7 +39,7 @@ public class Bootstrapper : Gyedo.Bootstrapper<ShellViewModel>
 
 필요한 서비스는 생성자로 받습니다. 미등록 View는 ActivatorUtilities로 만들 수 있지만 그 생성자 의존성까지 자동 등록하지는 않습니다. 창·탭별 Scope도 자동 생성하지 않습니다.
 
-기본 `IMessenger` 등록은 Screen의 기본 활성 메신저와 같은 인스턴스입니다. 앱이 등록한 구현이 있으면 유지합니다. 사용자 지정 전달자를 쓰는 Screen 직접 상속 VM은 주입받은 값을 `base(validator, messenger)`로 넘겨야 하며, DI 등록만으로 기존 VM의 메신저가 바뀌지는 않습니다. LongMessenger·AlwaysMessenger는 별도의 공유 인스턴스를 유지합니다. [메시징](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/Messaging)
+기본 `IMessenger` 등록은 Screen의 기본 활성 메신저와 같은 인스턴스입니다. 앱이 등록한 구현이 있으면 유지합니다. 사용자 지정 전달자를 쓰는 Screen 직접 상속 VM은 주입받은 값을 `base(validator, messenger)`로 넘겨야 하며, DI 등록만으로 기존 VM의 메신저가 바뀌지는 않습니다. LongMessenger·AlwaysMessenger는 별도의 공유 인스턴스를 유지합니다. [메시징](https://github.com/dragonfavors/Gyedo/wiki/Messaging)
 
 ## 시작과 종료
 
@@ -88,4 +88,4 @@ bool? accepted = await windows.ShowDialogAsync(editor);
 </ItemGroup>
 ```
 
-직접 Main을 구성할 때는 앱이 설정 경로를 정합니다. [커스텀 Main](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/Custom-Main)
+직접 Main을 구성할 때는 앱이 설정 경로를 정합니다. [커스텀 Main](https://github.com/dragonfavors/Gyedo/wiki/Custom-Main)

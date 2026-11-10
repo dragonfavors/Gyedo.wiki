@@ -1,6 +1,6 @@
 # ViewModel과 View 연결
 
-[문서 홈](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki)
+[문서 홈](https://github.com/dragonfavors/Gyedo/wiki)
 
 ViewManager가 VM 이름으로 View를 찾고 DataContext를 연결합니다. 별도 창은 Window, 자식 화면은 보통 UserControl로 만듭니다.
 
@@ -25,7 +25,7 @@ builder.ConfigureGyedo(app, views =>
 
 이 설정은 MainVM을 MainView에 연결합니다. 추가 View 어셈블리는 `views.ViewAssemblies.Add(typeof(SomeView).Assembly)`로 지정합니다. Bootstrapper에서는 원하는 ViewManagerConfig를 서비스로 등록할 수 있습니다.
 
-복잡한 규칙은 ViewManager의 LocateViewForModel을 재정의합니다. [탐색 규칙 샘플](https://github.com/dragonfavors/Stylet.MvvmToolkit/blob/development/Samples/Gyedo.Samples.OverridingViewManager/CustomViewManager.cs)
+복잡한 규칙은 ViewManager의 LocateViewForModel을 재정의합니다. [탐색 규칙 샘플](https://github.com/dragonfavors/Gyedo/blob/development/Samples/Gyedo.Samples.OverridingViewManager/CustomViewManager.cs)
 
 ## 자식 화면 표시
 
@@ -35,7 +35,7 @@ XAML에 `xmlns:g="https://github.com/dragonfavors/Gyedo"`를 선언합니다.
 <ContentControl g:View.Model="{Binding ActiveItem}" />
 ```
 
-ViewManager가 View를 생성·초기화하고 콘텐츠에 넣습니다. Window는 콘텐츠 안에 넣을 수 없으므로 [WindowManager](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/Windows-and-Dialogs)를 사용합니다.
+ViewManager가 View를 생성·초기화하고 콘텐츠에 넣습니다. Window는 콘텐츠 안에 넣을 수 없으므로 [WindowManager](https://github.com/dragonfavors/Gyedo/wiki/Windows-and-Dialogs)를 사용합니다.
 
 ## 재사용과 해제
 

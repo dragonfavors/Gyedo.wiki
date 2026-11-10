@@ -1,6 +1,6 @@
 # 이전 안내
 
-[문서 홈](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki)
+[문서 홈](https://github.com/dragonfavors/Gyedo/wiki)
 
 이 포크는 원본 Stylet과 API가 다릅니다. **참조를 바꾸고, 호출을 await하며, 훅 이름과 객체 소유권을 함께 이전합니다.**
 
@@ -36,7 +36,7 @@
 | ShowWindow / ShowDialog / ShowMessageBox | 해당 Async 메서드 await |
 | Start / Launch / DisplayRootView | StartAsync / LaunchAsync / DisplayRootViewAsync |
 
-훅은 **상태가 바뀐 뒤** 실행됩니다. `OnActivatedAsync`에서는 IsActive가 true입니다. 훅 완료와 실패·취소는 반환 Task로 확인합니다. 생성자에서 화면을 열던 코드는 `OnInitialActivatedAsync`로 옮깁니다. [생명주기 규칙](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/Screens)
+훅은 **상태가 바뀐 뒤** 실행됩니다. `OnActivatedAsync`에서는 IsActive가 true입니다. 훅 완료와 실패·취소는 반환 Task로 확인합니다. 생성자에서 화면을 열던 코드는 `OnInitialActivatedAsync`로 옮깁니다. [생명주기 규칙](https://github.com/dragonfavors/Gyedo/wiki/Screens)
 
 `ActivateWith`·`DeactivateWith`·`CloseWith`·`ConductWith`는 제거했습니다. Conductor의 자식 소유 관계나 훅 안의 명시적인 await로 대체합니다. 직접 `CloseAsync`를 호출하면 종료 확인을 우회합니다.
 
@@ -54,7 +54,7 @@
 | CanSave 이름 규칙 | RelayCommand의 CanExecute와 상태 갱신 연결 |
 | 샘플 DelegateCommand / Fody | RelayCommand / ObservableProperty |
 
-`BindableCollection.Refresh()`는 유지합니다. Screen은 ObservableRecipient 기반이며 세 수신 기간의 [Toolkit 메신저](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/Messaging)를 제공합니다.
+`BindableCollection.Refresh()`는 유지합니다. Screen은 ObservableRecipient 기반이며 세 수신 기간의 [Toolkit 메신저](https://github.com/dragonfavors/Gyedo/wiki/Messaging)를 제공합니다.
 
 ## EventAggregator에서 이전
 
@@ -76,7 +76,7 @@
 
 ## 사용자 정의 Dispatcher
 
-IDispatcher 구현에는 Post·Send의 `DispatchPriority` 인자와 네 가지 InvokeAsync 오버로드를 추가합니다. 기본값은 Lowest입니다. WPF 매핑은 [디스패처 문서](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/Threading-and-Collections)를 참고하세요.
+IDispatcher 구현에는 Post·Send의 `DispatchPriority` 인자와 네 가지 InvokeAsync 오버로드를 추가합니다. 기본값은 Lowest입니다. WPF 매핑은 [디스패처 문서](https://github.com/dragonfavors/Gyedo/wiki/Threading-and-Collections)를 참고하세요.
 
 Execute의 기존 긴 이름은 제거했습니다. 동작은 유지하고 이름만 아래처럼 바꿉니다.
 
@@ -106,4 +106,4 @@ RunAsync는 현재 UI에서 즉시 시작할 수 있고 InvokeAsync는 항상 �
 
 공통 타입을 XAML에서 `assembly=Stylet`로 지정했다면 `assembly=Gyedo.Core`로, WPF 타입은 `assembly=Gyedo.Wpf`로 바꿉니다. CLR 네임스페이스와 XAML URI도 위 표에 맞춰 변경합니다.
 
-원본 NuGet 패키지 대신 이 포크의 소스 또는 직접 빌드한 패키지를 사용합니다. DI 소유 자식과 Conductor의 중복 Dispose를 피하도록 [소유권](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/Hosting-and-DI)을 확인합니다.
+원본 NuGet 패키지 대신 이 포크의 소스 또는 직접 빌드한 패키지를 사용합니다. DI 소유 자식과 Conductor의 중복 Dispose를 피하도록 [소유권](https://github.com/dragonfavors/Gyedo/wiki/Hosting-and-DI)을 확인합니다.

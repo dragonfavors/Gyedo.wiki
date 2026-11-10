@@ -1,6 +1,6 @@
 # 기타 도구
 
-[문서 홈](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki)
+[문서 홈](https://github.com/dragonfavors/Gyedo/wiki)
 
 속성 구독, 표시용 값, WPF 컨버터와 내부 로그를 보조합니다.
 
@@ -52,7 +52,7 @@ BoolToVisibilityConverter는 null·0·빈 컬렉션도 false로 판별합니다.
 
 XAML의 `d:DataContext="{d:DesignInstance local:ShellViewModel}"`을 사용할 수 있습니다. d·local 네임스페이스와 mc:Ignorable 설정도 필요합니다. 런타임 DI가 디자이너에서 자동 실행되지는 않으므로 필요한 디자인 모델을 따로 준비합니다.
 
-코드에서는 WPF `DesignMode.IsEnabled`로 확인합니다. [DesignMode 샘플](https://github.com/dragonfavors/Stylet.MvvmToolkit/tree/development/Samples/Gyedo.Samples.DesignMode)
+코드에서는 WPF `DesignMode.IsEnabled`로 확인합니다. [DesignMode 샘플](https://github.com/dragonfavors/Gyedo/tree/development/Samples/Gyedo.Samples.DesignMode)
 
 ## 로깅
 

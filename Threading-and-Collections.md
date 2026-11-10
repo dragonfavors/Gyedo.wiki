@@ -1,6 +1,6 @@
 # UI 스레드와 컬렉션
 
-[문서 홈](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki)
+[문서 홈](https://github.com/dragonfavors/Gyedo/wiki)
 
 **비동기는 백그라운드 실행을 뜻하지 않습니다.** 화면 전환과 UI 상태 변경은 UI 스레드에서 호출하고, I/O 대기는 await합니다. 무거운 계산은 필요에 따라 별도 작업으로 분리합니다.
 
@@ -81,4 +81,4 @@ rows.Refresh();
 
 범위 변경은 Reset 알림을 보내므로 UI가 목록 전체를 갱신할 수 있습니다. 컬렉션 변경에는 Execute의 동기 UI 전달을 사용하지만, 동시에 읽고 쓰는 용도의 컬렉션은 아닙니다.
 
-**Conductor.Items는 읽기 전용 화면 목록**입니다. 이 예제의 데이터 컬렉션과 달리 AddItemAsync·ActivateItemAsync·CloseItemAsync·ClearAsync로 변경합니다. [탐색](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/Conductors)
+**Conductor.Items는 읽기 전용 화면 목록**입니다. 이 예제의 데이터 컬렉션과 달리 AddItemAsync·ActivateItemAsync·CloseItemAsync·ClearAsync로 변경합니다. [탐색](https://github.com/dragonfavors/Gyedo/wiki/Conductors)
