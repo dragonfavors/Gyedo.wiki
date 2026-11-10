@@ -19,7 +19,7 @@ owner VM을 지정하려면 `ShowWindowAsync(vm, ownerVm)` 또는 `ShowDialogAsy
 
 ```csharp
 using CommunityToolkit.Mvvm.Input;
-using Stylet;
+using Gyedo;
 using System.Threading.Tasks;
 
 public partial class EditorViewModel : Screen
@@ -59,4 +59,4 @@ WPF Closing 이벤트는 우선 취소하고, 정리가 끝나면 Dispatcher에�
 
 VM이 Closed 상태여도 종료 훅과 실제 창 닫기는 아직 진행 중일 수 있습니다. 완료는 반환 Task로 확인합니다. 루트 VM은 WindowManager가 직접 Dispose하지 않고 DI 호스트가 소유합니다.
 
-대화상자는 내부적으로 WPF의 모달 표시를 사용합니다. `.Wait()`·`.Result`로 UI 스레드를 막지 마세요. 정상 앱 종료는 [ShutdownAsync / ShutdownStyletAsync](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/Hosting-and-DI)를 사용합니다.
+대화상자는 내부적으로 WPF의 모달 표시를 사용합니다. `.Wait()`·`.Result`로 UI 스레드를 막지 마세요. 정상 앱 종료는 [ShutdownAsync / ShutdownGyedoAsync](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/Hosting-and-DI)를 사용합니다.

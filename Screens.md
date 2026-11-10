@@ -21,7 +21,7 @@
 ## VM에서 재정의하기
 
 ```csharp
-using Stylet;
+using Gyedo;
 using System;
 using System.Threading;
 using System.Threading.Tasks;

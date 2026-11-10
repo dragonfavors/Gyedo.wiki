@@ -9,7 +9,7 @@ Screen은 `IModelValidator`의 검증 결과를 `HasErrors`, `GetErrors`, `Error
 ```csharp
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using Stylet;
+using Gyedo;
 using System.Threading.Tasks;
 
 public partial class ProfileViewModel : Screen
@@ -31,7 +31,7 @@ public partial class ProfileViewModel : Screen
 검증기는 Initialize에서 대상 VM을 받습니다. 유효한 항목도 빈 오류 목록 또는 null로 반환해 이전 오류를 지웁니다.
 
 ```csharp
-using Stylet;
+using Gyedo;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -86,4 +86,4 @@ services.AddTransient<IModelValidator<ProfileViewModel>, ProfileValidator>();
 
 HasErrors를 버튼 실행 조건으로 쓰면 검증 결과 변경 후 `NotifyCanExecuteChanged()`도 호출합니다. 속성·오류 알림에는 PropertyChangedDispatcher가 적용되지만 명령 알림까지 자동 전달하지는 않습니다.
 
-[FluentValidation 샘플](https://github.com/dragonfavors/Stylet.MvvmToolkit/blob/development/Samples/Stylet.Samples.ModelValidation/Pages/UserViewModel.cs)에서 제출 버튼 갱신과 비밀번호 확인 재검증을 볼 수 있습니다.
+[FluentValidation 샘플](https://github.com/dragonfavors/Stylet.MvvmToolkit/blob/development/Samples/Gyedo.Samples.ModelValidation/Pages/UserViewModel.cs)에서 제출 버튼 갱신과 비밀번호 확인 재검증을 볼 수 있습니다.

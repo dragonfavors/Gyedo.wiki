@@ -1,6 +1,8 @@
-# Stylet.MvvmToolkit 사용 가이드
+# 계도 · Gyedo 사용 가이드
 
-ViewModel에 맞는 WPF View를 찾아 연결하고, 화면 전환과 종료를 관리하는 .NET 10 라이브러리입니다. 속성·명령·메시징은 MVVM Toolkit, 앱 시작과 DI는 Generic Host를 사용합니다.
+**Gyedo는 [Stylet](https://github.com/canton7/Stylet)에서 파생된 독립 MVVM 라이브러리입니다.** Stylet의 화면 관리 설계를 바탕으로 CommunityToolkit.Mvvm을 통합하고, 기능을 줄여 비동기 화면 수명주기에 집중합니다.
+
+현재 .NET 10과 WPF를 지원하며, ViewModel에 맞는 View를 찾아 연결하고 화면 전환과 종료를 관리합니다. 속성·명령·메시징은 CommunityToolkit.Mvvm, 앱 시작과 DI는 Generic Host를 사용합니다.
 
 ## 먼저 알아둘 세 가지
 
@@ -35,9 +37,9 @@ ViewModel에 맞는 WPF View를 찾아 연결하고, 화면 전환과 종료를 
 
 | 참조할 프로젝트 | 대상 | 역할 |
 |---|---|---|
-| `Stylet.Core` | `net10.0` | 화면 모델·탐색·검증·메시징·컬렉션 |
-| `Stylet` | `net10.0-windows` | WPF View·창 관리·호스트 연결. 코어도 함께 참조 |
+| `Gyedo.Core` | `net10.0` | 화면 모델·탐색·검증·메시징·컬렉션 |
+| `Gyedo.Wpf` | `net10.0-windows` | WPF View·창 관리·호스트 연결. 코어도 함께 참조 |
 
-공통 네임스페이스는 `Stylet`입니다. 현재 UI 어댑터는 WPF이며, Avalonia와 창·탭별 DI Scope 자동 관리는 제공하지 않습니다. 검증은 `IModelValidator`, 메시징은 Toolkit의 `IMessenger`를 사용합니다.
+공통 네임스페이스는 `Gyedo`입니다. 현재 UI 어댑터는 WPF이며, Avalonia와 창·탭별 DI Scope 자동 관리는 제공하지 않습니다. 검증은 `IModelValidator`, 메시징은 Toolkit의 `IMessenger`를 사용합니다.
 
 **NuGet.org의 원본 Stylet 패키지에는 이 포크의 새 API가 없습니다.** 이 저장소의 프로젝트를 참조하거나 직접 빌드한 패키지를 사용하세요.

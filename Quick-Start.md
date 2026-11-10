@@ -9,7 +9,7 @@ Windows와 .NET 10 SDK에서 첫 WPF 앱을 만듭니다. 아래 파일을 작�
 ```powershell
 dotnet new wpf -n DemoApp -f net10.0
 cd DemoApp
-dotnet add reference "<저장소 경로>\Stylet\Stylet.csproj"
+dotnet add reference "<저장소 경로>\Gyedo.Wpf\Gyedo.Wpf.csproj"
 dotnet add package CommunityToolkit.Mvvm --version 8.4.2
 ```
 
@@ -23,14 +23,14 @@ dotnet add package CommunityToolkit.Mvvm --version 8.4.2
 <Application x:Class="DemoApp.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:s="https://github.com/canton7/Stylet"
+             xmlns:g="https://github.com/dragonfavors/Gyedo"
              xmlns:local="clr-namespace:DemoApp">
     <Application.Resources>
-        <s:ApplicationLoader>
-            <s:ApplicationLoader.Bootstrapper>
+        <g:ApplicationLoader>
+            <g:ApplicationLoader.Bootstrapper>
                 <local:Bootstrapper />
-            </s:ApplicationLoader.Bootstrapper>
-        </s:ApplicationLoader>
+            </g:ApplicationLoader.Bootstrapper>
+        </g:ApplicationLoader>
     </Application.Resources>
 </Application>
 ```
@@ -42,7 +42,7 @@ dotnet add package CommunityToolkit.Mvvm --version 8.4.2
 ```csharp
 namespace DemoApp;
 
-public class Bootstrapper : Stylet.Bootstrapper<ShellViewModel>
+public class Bootstrapper : Gyedo.Bootstrapper<ShellViewModel>
 {
 }
 ```
@@ -55,7 +55,7 @@ public class Bootstrapper : Stylet.Bootstrapper<ShellViewModel>
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System.Threading.Tasks;
-using Stylet;
+using Gyedo;
 
 namespace DemoApp;
 
@@ -70,7 +70,7 @@ public partial class ShellViewModel : Screen
     public ShellViewModel(IWindowManager windows)
     {
         this.windows = windows;
-        this.DisplayName = "첫 Stylet 앱";
+        this.DisplayName = "첫 Gyedo 앱";
     }
 
     private bool CanGreet() => !string.IsNullOrWhiteSpace(this.Name);
@@ -129,11 +129,20 @@ dotnet run
 소스 대신 패키지를 쓰려면 저장소에서 직접 빌드합니다.
 
 ```powershell
-dotnet pack Stylet.Core/Stylet.Core.csproj -c Release -o artifacts/packages
-dotnet pack Stylet/Stylet.csproj -c Release -o artifacts/packages
-dotnet pack StyletTemplates/StyletTemplates.csproj -c Release -o artifacts/packages
+dotnet pack Gyedo.Core/Gyedo.Core.csproj -c Release -o artifacts/packages
+dotnet pack Gyedo.Wpf/Gyedo.Wpf.csproj -c Release -o artifacts/packages
+dotnet pack Gyedo.Templates/Gyedo.Templates.csproj -c Release -o artifacts/packages
 ```
 
-앱의 NuGet 원본에 출력 폴더를 추가합니다. 버전은 프로젝트의 VersionPrefix를 확인하세요. 현재 기본값 0.0.0은 공개 배포 버전이 아닙니다. 템플릿도 이 포크의 패키지 또는 프로젝트 참조를 사용해야 합니다.
+앱의 NuGet 원본에 출력 폴더를 추가합니다. 버전은 프로젝트의 VersionPrefix를 확인하세요. 현재 기본값 0.0.0은 공개 배포 버전이 아닙니다.
 
-[샘플 Hello](https://github.com/dragonfavors/Stylet.MvvmToolkit/blob/development/Samples/Stylet.Samples.Hello/ShellViewModel.cs) · [다음: 호스트와 DI](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/Hosting-and-DI)
+```powershell
+dotnet new install ./artifacts/packages/Gyedo.Templates.0.0.0.nupkg
+dotnet new gyedo -n MyGyedoApp
+dotnet restore MyGyedoApp --source ./artifacts/packages --source 'https://api.nuget.org/v3/index.json'
+dotnet run --project MyGyedoApp
+```
+
+생성된 앱은 `Gyedo.Wpf` 패키지를 참조하고, `Gyedo.Core`는 종속성으로 포함됩니다.
+
+[샘플 Hello](https://github.com/dragonfavors/Stylet.MvvmToolkit/blob/development/Samples/Gyedo.Samples.Hello/ShellViewModel.cs) · [다음: 호스트와 DI](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/Hosting-and-DI)

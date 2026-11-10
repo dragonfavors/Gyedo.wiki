@@ -18,7 +18,7 @@ VM은 `IRecipient<TMessage>`로 수신 코드를 작성하고, **발신할 메�
 
 ```csharp
 using CommunityToolkit.Mvvm.Messaging;
-using Stylet;
+using Gyedo;
 
 public sealed record SettingsChanged(string Theme);
 
@@ -67,7 +67,7 @@ var request = new OpenSubredditRequest(this.Subreddit, this.SelectedSortMode);
 var results = await this.AlwaysMessenger.Send(request).GetResponsesAsync();
 ```
 
-`OpenSubredditRequest`는 샘플의 `AsyncCollectionRequestMessage<bool>` 파생 타입입니다. Shell은 Receive에서 `request.Reply(this.OpenSubredditAsync(request))`로 응답하며, 탐색 실패·취소는 false로 반환합니다. 생성자 구독과 같은 수신 기간을 유지하려고 AlwaysMessenger를 사용합니다. [발신](https://github.com/dragonfavors/Stylet.MvvmToolkit/blob/development/Samples/Stylet.Samples.RedditBrowser/Pages/TaskbarViewModel.cs) · [수신](https://github.com/dragonfavors/Stylet.MvvmToolkit/blob/development/Samples/Stylet.Samples.RedditBrowser/Pages/ShellViewModel.cs)
+`OpenSubredditRequest`는 샘플의 `AsyncCollectionRequestMessage<bool>` 파생 타입입니다. Shell은 Receive에서 `request.Reply(this.OpenSubredditAsync(request))`로 응답하며, 탐색 실패·취소는 false로 반환합니다. 생성자 구독과 같은 수신 기간을 유지하려고 AlwaysMessenger를 사용합니다. [발신](https://github.com/dragonfavors/Stylet.MvvmToolkit/blob/development/Samples/Gyedo.Samples.RedditBrowser/Pages/TaskbarViewModel.cs) · [수신](https://github.com/dragonfavors/Stylet.MvvmToolkit/blob/development/Samples/Gyedo.Samples.RedditBrowser/Pages/ShellViewModel.cs)
 
 ## DI와 이전 코드
 

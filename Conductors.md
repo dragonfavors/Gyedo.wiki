@@ -19,7 +19,7 @@ Conductor는 자식 화면을 소유하고 **전환·종료·폐기 완료를 �
 
 ```csharp
 using CommunityToolkit.Mvvm.Input;
-using Stylet;
+using Gyedo;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -40,7 +40,7 @@ public partial class ShellViewModel : Conductor<IScreen>
 }
 ```
 
-자식 View는 보통 UserControl로 만들고 `<ContentControl s:View.Model="{Binding ActiveItem}" />`로 표시합니다. [View 연결](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/ViewManager)
+자식 View는 보통 UserControl로 만들고 `<ContentControl g:View.Model="{Binding ActiveItem}" />`로 표시합니다. [View 연결](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/ViewManager)
 
 ## 탭 예제
 
@@ -60,7 +60,7 @@ public class TabsViewModel : Conductor<IScreen>.Collection.OneActive
 ```
 
 ```xml
-<TabControl Style="{StaticResource StyletConductorTabControl}" />
+<TabControl Style="{StaticResource GyedoConductorTabControl}" />
 ```
 
 기본 스타일은 탭 선택을 비동기 탐색에 연결합니다. 전환 중 선택 UI를 비활성화하고, 실패하면 이전 선택을 복구합니다. `ActiveItem`에 직접 대입하거나 양방향 바인딩하지 않습니다.

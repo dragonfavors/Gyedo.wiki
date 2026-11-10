@@ -31,11 +31,11 @@ LabelledValue는 Label·Value 변경을 알리고 ToString으로 Label을 반환
 
 ## WPF 컨버터
 
-`s`는 `https://github.com/canton7/Stylet` 네임스페이스입니다.
+`g`는 `https://github.com/dragonfavors/Gyedo` 네임스페이스입니다.
 
 ```xml
 <TextBlock Text="처리 중"
-           Visibility="{Binding IsBusy, Converter={x:Static s:BoolToVisibilityConverter.Instance}}" />
+           Visibility="{Binding IsBusy, Converter={x:Static g:BoolToVisibilityConverter.Instance}}" />
 ```
 
 | 도구 | 용도 |
@@ -52,14 +52,14 @@ BoolToVisibilityConverter는 null·0·빈 컬렉션도 false로 판별합니다.
 
 XAML의 `d:DataContext="{d:DesignInstance local:ShellViewModel}"`을 사용할 수 있습니다. d·local 네임스페이스와 mc:Ignorable 설정도 필요합니다. 런타임 DI가 디자이너에서 자동 실행되지는 않으므로 필요한 디자인 모델을 따로 준비합니다.
 
-코드에서는 WPF `DesignMode.IsEnabled`로 확인합니다. [DesignMode 샘플](https://github.com/dragonfavors/Stylet.MvvmToolkit/tree/development/Samples/Stylet.Samples.DesignMode)
+코드에서는 WPF `DesignMode.IsEnabled`로 확인합니다. [DesignMode 샘플](https://github.com/dragonfavors/Stylet.MvvmToolkit/tree/development/Samples/Gyedo.Samples.DesignMode)
 
 ## 로깅
 
 ```csharp
-Stylet.Logging.LogManager.Enabled = true;
+Gyedo.Logging.LogManager.Enabled = true;
 ```
 
-Main이나 Bootstrapper.OnStart 등 관련 객체를 만들기 전에 설정합니다. 기본 출력은 TraceLogger입니다. 바꾸려면 Stylet.Logging.ILogger를 구현해 LogManager.LoggerFactory에 지정합니다.
+Main이나 Bootstrapper.OnStart 등 관련 객체를 만들기 전에 설정합니다. 기본 출력은 TraceLogger입니다. 바꾸려면 Gyedo.Logging.ILogger를 구현해 LogManager.LoggerFactory에 지정합니다.
 
-Generic Host의 `ILogger<T>`와 Stylet 내부 로그는 별개이며 자동 연결하지 않습니다. 이미 생성된 객체의 로거도 나중에 설정을 바꾼다고 교체되지 않습니다.
+Generic Host의 `ILogger<T>`와 Gyedo 내부 로그는 별개이며 자동 연결하지 않습니다. 이미 생성된 객체의 로거도 나중에 설정을 바꾼다고 교체되지 않습니다.

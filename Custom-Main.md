@@ -2,13 +2,13 @@
 
 [문서 홈](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki)
 
-업데이트 확인·단일 실행 검사처럼 WPF 실행 전 작업이 필요할 때 사용합니다. 앱이 Main과 호스트를 만들고 Stylet이 비동기 시작·정리를 연결합니다.
+업데이트 확인·단일 실행 검사처럼 WPF 실행 전 작업이 필요할 때 사용합니다. 앱이 Main과 호스트를 만들고 Gyedo가 비동기 시작·정리를 연결합니다.
 
-실행 가능한 전체 예제는 [CustomStartup](https://github.com/dragonfavors/Stylet.MvvmToolkit/blob/development/Samples/Stylet.Samples.CustomStartup/App.xaml.cs)에 있습니다.
+실행 가능한 전체 예제는 [CustomStartup](https://github.com/dragonfavors/Stylet.MvvmToolkit/blob/development/Samples/Gyedo.Samples.CustomStartup/App.xaml.cs)에 있습니다.
 
 ## 진입점 설정
 
-일반 WPF 프로젝트에 `Stylet`을 참조한 뒤 프로젝트 파일에 추가합니다.
+일반 WPF 프로젝트에 `Gyedo.Wpf`를 참조한 뒤 프로젝트 파일에 추가합니다.
 
 ```xml
 <PropertyGroup>
@@ -27,7 +27,7 @@
 ```csharp
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
-using Stylet;
+using Gyedo;
 using System;
 using System.Diagnostics;
 using System.Windows;
@@ -46,7 +46,7 @@ public partial class App : Application
         app.InitializeComponent();
         app.Host = Microsoft.Extensions.Hosting.Host.CreateDefaultBuilder(args)
             .UseContentRoot(AppContext.BaseDirectory)
-            .ConfigureStylet(app, views => views.ViewModelNameSuffix = "VM")
+            .ConfigureGyedo(app, views => views.ViewModelNameSuffix = "VM")
             .ConfigureServices((_, services) => services.AddSingleton<MainVM>())
             .Build();
         return app.Run();
@@ -57,7 +57,7 @@ public partial class App : Application
         base.OnStartup(e);
         try
         {
-            if (!await this.StartStyletAsync(this.Host))
+            if (!await this.StartGyedoAsync(this.Host))
                 return;
 
             // 폰트·테마 등 화면 표시 전의 UI 초기화
@@ -67,7 +67,7 @@ public partial class App : Application
         catch (Exception exception)
         {
             Trace.TraceError("앱 시작 실패: {0}", exception);
-            await this.ShutdownStyletAsync(1);
+            await this.ShutdownGyedoAsync(1);
         }
     }
 }
@@ -81,7 +81,7 @@ public partial class App : Application
 
 ```csharp
 var builder = Microsoft.Extensions.Hosting.Host.CreateApplicationBuilder(args);
-builder.ConfigureStylet(app);
+builder.ConfigureGyedo(app);
 builder.Services.AddSingleton<MainViewModel>();
 app.Host = builder.Build();
 ```
@@ -90,13 +90,13 @@ app.Host = builder.Build();
 
 ## 지켜야 할 순서
 
-- `ConfigureStylet`은 호스트당 한 번 호출합니다. 첫 VM은 자동 등록하지 않습니다.
-- `StartStyletAsync`는 같은 Application으로 구성한 호스트를 WPF UI 스레드의 `OnStartup`에서 연결합니다.
+- `ConfigureGyedo`은 호스트당 한 번 호출합니다. 첫 VM은 자동 등록하지 않습니다.
+- `StartGyedoAsync`는 같은 Application으로 구성한 호스트를 WPF UI 스레드의 `OnStartup`에서 연결합니다.
 - Dispatcher, ViewManager 리소스, 기본 Conductor 스타일이 연결됩니다. 기존 앱 리소스는 유지합니다.
 - 시작 중 호스트가 종료를 요청하면 `false`를 반환합니다. 이때 화면을 만들지 않습니다.
-- 연결 후에는 Stylet이 호스트 시작·정상 종료·폐기를 담당합니다. `Host.StartAsync`를 미리 호출하거나 중복 폐기하지 않습니다.
-- 앱 종료는 `ShutdownStyletAsync()`로 요청합니다. 창의 종료 조건과 정리를 확인한 뒤 호스트를 폐기합니다.
+- 연결 후에는 Gyedo가 호스트 시작·정상 종료·폐기를 담당합니다. `Host.StartAsync`를 미리 호출하거나 중복 폐기하지 않습니다.
+- 앱 종료는 `ShutdownGyedoAsync()`로 요청합니다. 창의 종료 조건과 정리를 확인한 뒤 호스트를 폐기합니다.
 
-호스트를 미리 빌드해도 WPF 수명 연결은 StartStyletAsync 시점에 수행합니다. VM과 업무 서비스는 명시적으로 등록하세요.
+호스트를 미리 빌드해도 WPF 수명 연결은 StartGyedoAsync 시점에 수행합니다. VM과 업무 서비스는 명시적으로 등록하세요.
 
 [다음: 호스트와 DI](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/Hosting-and-DI)

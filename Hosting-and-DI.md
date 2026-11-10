@@ -14,7 +14,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace DemoApp;
 
-public class Bootstrapper : Stylet.Bootstrapper<ShellViewModel>
+public class Bootstrapper : Gyedo.Bootstrapper<ShellViewModel>
 {
     protected override void ConfigureHost(HostApplicationBuilder builder)
     {
@@ -51,7 +51,7 @@ public class Bootstrapper : Stylet.Bootstrapper<ShellViewModel>
 | 진입 방식 | 시작 | 앱 종료 |
 |---|---|---|
 | Bootstrapper | ApplicationLoader가 StartAsync 호출 | ShutdownAsync |
-| 앱이 만든 호스트 | StartStyletAsync(host) | ShutdownStyletAsync |
+| 앱이 만든 호스트 | StartGyedoAsync(host) | ShutdownGyedoAsync |
 
 종료가 거절되면 창과 호스트를 유지합니다. `StopAsync`·`DisposeAsync`는 호스트 정리용이며 창 닫기 API는 아닙니다. 정상 UI 종료에는 위 표의 앱 종료 API를 사용합니다.
 

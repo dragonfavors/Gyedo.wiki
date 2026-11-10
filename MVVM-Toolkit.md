@@ -11,7 +11,7 @@
 ```csharp
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using Stylet;
+using Gyedo;
 
 public partial class EditorViewModel : Screen
 {

@@ -48,7 +48,7 @@ string title = await Execute.Dispatcher.InvokeAsync(
     () => this.DisplayName, DispatchPriority.Low);
 ```
 
-`Stylet`과 `System.Threading.Tasks`를 추가합니다. async 람다는 Async 메서드에 전달하세요. Action만 받는 Post·Send·Run에 넣으면 async void가 되어 완료를 기다리지 못합니다.
+`Gyedo`과 `System.Threading.Tasks`를 추가합니다. async 람다는 Async 메서드에 전달하세요. Action만 받는 Post·Send·Run에 넣으면 async void가 되어 완료를 기다리지 못합니다.
 
 콜백은 UI에서 시작하지만 Task.Run·ConfigureAwait(false)로 이동한 코드까지 자동으로 UI에 되돌리지는 않습니다. 무거운 동기 코드는 우선순위가 낮아도 실행 중 UI를 점유합니다.
 
@@ -71,7 +71,7 @@ VM에서 `this.PropertyChangedDispatcher = Execute.Run;`로 PropertyChanged·Err
 ## BindableCollection
 
 ```csharp
-using Stylet;
+using Gyedo;
 
 var rows = new BindableCollection<string>();
 rows.AddRange(new[] { "첫 번째", "두 번째" });

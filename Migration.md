@@ -4,6 +4,21 @@
 
 이 포크는 원본 Stylet과 API가 다릅니다. **참조를 바꾸고, 호출을 await하며, 훅 이름과 객체 소유권을 함께 이전합니다.**
 
+## Gyedo 이름으로 이전
+
+| 이전 이름 | 현재 이름 |
+|---|---|
+| WPF 패키지·어셈블리 `Stylet` | `Gyedo.Wpf` |
+| 공통 패키지·어셈블리 `Stylet.Core` | `Gyedo.Core` |
+| 템플릿 패키지 `Stylet.Templates` / `dotnet new stylet` | `Gyedo.Templates` / `dotnet new gyedo` |
+| `using Stylet;` / `Stylet.Xaml` / `Stylet.Logging` | `using Gyedo;` / `Gyedo.Xaml` / `Gyedo.Logging` |
+| `ConfigureStylet` / `StartStyletAsync` / `ShutdownStyletAsync` | `ConfigureGyedo` / `StartGyedoAsync` / `ShutdownGyedoAsync` |
+| XAML `https://github.com/canton7/Stylet` | `https://github.com/dragonfavors/Gyedo` |
+| 리소스 키 `StyletConductorTabControl` | `GyedoConductorTabControl` |
+| `Stylet;component/Xaml/StyletResourceDictionary.xaml` | `Gyedo.Wpf;component/Xaml/GyedoResourceDictionary.xaml` |
+
+이전 이름의 호환 별칭은 제공하지 않습니다. XAML URI는 네임스페이스 식별자이며 웹 페이지를 다운로드하지 않습니다.
+
 ## 우선 바꿀 항목
 
 | 이전 | 현재 |
@@ -80,7 +95,7 @@ RunAsync는 현재 UI에서 즉시 시작할 수 있고 InvokeAsync는 항상 �
 | 이전 | 현재 |
 |---|---|
 | 여러 .NET Framework/.NET 대상 | Core net10.0, WPF net10.0-windows |
-| 공통 타입이 Stylet.dll에 포함 | Stylet.Core.dll로 분리. 네임스페이스는 Stylet 유지 |
+| 공통 타입이 Stylet.dll에 포함 | Gyedo.Core.dll로 분리. 네임스페이스는 Gyedo로 변경 |
 | StyletIoC, Inject, BuildUp | Generic Host·Microsoft DI·생성자 주입 |
 | ConfigureIoC / Container.Get | ConfigureServices / Services.GetRequiredService |
 | 자동 VM 등록·추상 팩터리 | 명시적 서비스·팩터리 등록 |
@@ -89,6 +104,6 @@ RunAsync는 현재 UI에서 즉시 시작할 수 있고 InvokeAsync는 항상 �
 | Execute.InDesignMode | WPF DesignMode.IsEnabled |
 | BindWeak | Bind 또는 BindAndInvoke, 필요 시 Unbind |
 
-공통 타입을 XAML에서 `assembly=Stylet`로 지정했다면 `assembly=Stylet.Core`로 바꿉니다. 기존 XAML 네임스페이스 주소는 유지합니다.
+공통 타입을 XAML에서 `assembly=Stylet`로 지정했다면 `assembly=Gyedo.Core`로, WPF 타입은 `assembly=Gyedo.Wpf`로 바꿉니다. CLR 네임스페이스와 XAML URI도 위 표에 맞춰 변경합니다.
 
 원본 NuGet 패키지 대신 이 포크의 소스 또는 직접 빌드한 패키지를 사용합니다. DI 소유 자식과 Conductor의 중복 Dispose를 피하도록 [소유권](https://github.com/dragonfavors/Stylet.MvvmToolkit/wiki/Hosting-and-DI)을 확인합니다.
